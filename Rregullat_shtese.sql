@@ -3,7 +3,8 @@
 -- SKEDAR SHTESE (opsional, nuk eshte pjese e 10 pikave te seminarit).
 -- Mbulon kerkesat e Projektit 10 qe nuk jane shprehur me tabela/kolona:
 --   #8 anulimi i biletave, #11 zbritja per grupe, #17 historiku i rezervimeve,
---   #24 kujtesat per mirembajtje, #25 njoftimet me email per zhanret e preferuara.
+--   #21 perditesimi i profilit, #24 kujtesat per mirembajtje,
+--   #25 njoftimet me email per zhanret e preferuara.
 -- Ekzekutohet pasi te jete ekzekutuar Skripta.sql.
 -- =====================================================================
 
@@ -13,6 +14,7 @@ USE cinema_db;
 DROP VIEW IF EXISTS v_booking_history;
 DROP FUNCTION IF EXISTS fn_group_discount;
 DROP PROCEDURE IF EXISTS sp_cancel_ticket;
+DROP PROCEDURE IF EXISTS sp_update_customer_profile;
 
 -- ---------------------------------------------------------------------
 -- #17: Klientet shohin historikun e rezervimeve (pamje / VIEW)
@@ -70,14 +72,23 @@ END //
 
 -- ---------------------------------------------------------------------
 -- #8: Anulimi i biletes lejohet vetem deri 2 ore para fillimit te shfaqjes
--- (fshin biletën; totali i fatures nuk perditesohet automatikisht)
+-- Fshin biletën dhe rillogarit faturën: zbritja per grupe (#11) rivlerësohet sipas
+-- numrit te biletave qe mbeten, dhe totali = shuma e biletave minus zbritja.
 -- ---------------------------------------------------------------------
 CREATE PROCEDURE sp_cancel_ticket (IN p_ticket_id INT)
 BEGIN
-    DECLARE v_start DATETIME;
+    DECLARE v_start   DATETIME;
+    DECLARE v_invoice INT;
+    DECLARE v_left    INT;
 
-    SELECT TIMESTAMP(s.screening_date, s.start_time)
-      INTO v_start
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        ROLLBACK;
+        RESIGNAL;
+    END;
+
+    SELECT TIMESTAMP(s.screening_date, s.start_time), t.invoice_id
+      INTO v_start, v_invoice
       FROM Ticket t
       JOIN Screening s ON s.screening_id = t.screening_id
      WHERE t.ticket_id = p_ticket_id;
@@ -87,8 +98,40 @@ BEGIN
     ELSEIF NOW() > DATE_SUB(v_start, INTERVAL 2 HOUR) THEN
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Anulimi lejohet deri 2 ore para shfaqjes';
     ELSE
+        START TRANSACTION;
+
         DELETE FROM Ticket WHERE ticket_id = p_ticket_id;
+
+        SELECT COUNT(*) INTO v_left FROM Ticket WHERE invoice_id = v_invoice;
+
+        -- zbritja per grupe rivlerësohet; totali rillogaritet nga biletat qe mbeten
+        UPDATE Invoice
+           SET discount_percent = fn_group_discount(v_left),
+               total_amount     = ROUND(
+                   COALESCE((SELECT SUM(price) FROM Ticket WHERE invoice_id = v_invoice), 0)
+                   * (1 - fn_group_discount(v_left) / 100), 2)
+         WHERE invoice_id = v_invoice;
+
+        COMMIT;
     END IF;
+END //
+
+-- ---------------------------------------------------------------------
+-- #21: Klienti perditeson profilin (telefonin dhe/ose email-in)
+-- NULL = fusha nuk ndryshon
+-- ---------------------------------------------------------------------
+CREATE PROCEDURE sp_update_customer_profile (IN p_customer_id INT,
+                                             IN p_phone       VARCHAR(20),
+                                             IN p_email       VARCHAR(100))
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM Customer WHERE customer_id = p_customer_id) THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Klienti nuk ekziston';
+    END IF;
+
+    UPDATE Customer
+       SET phone = COALESCE(p_phone, phone),
+           email = COALESCE(p_email, email)
+     WHERE customer_id = p_customer_id;
 END //
 
 DELIMITER ;
@@ -96,3 +139,4 @@ DELIMITER ;
 -- Thirrje demonstruese:
 -- SELECT fn_group_discount(4);        -- 10.00
 -- CALL sp_cancel_ticket(10);
+-- CALL sp_update_customer_profile(1, '+383 44 999 999', NULL);
