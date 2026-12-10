@@ -6,6 +6,11 @@
 
 USE cinema_db;
 
+-- fshirja e objekteve ekzistuese, qe skripta te ekzekutohet disa here
+DROP PROCEDURE IF EXISTS sp_movies_by_genre;
+DROP PROCEDURE IF EXISTS sp_screenings_of_movie;
+DROP FUNCTION  IF EXISTS fn_available_seats;
+
 DELIMITER //
 
 -- ---------------------------------------------------------------------
