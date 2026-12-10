@@ -5,18 +5,6 @@ import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-/**
- * Pjesa 8: Lidhja e bazes se te dhenave cinema_db me JDBC.
- * Ekzekuton pyetesoret Q1-Q7 nga Pyetesoret.sql dhe i shfaq rezultatet.
- *
- * Kerkesat:
- * - MySQL 8.0+ me bazen cinema_db te krijuar (ekzekuto Skripta.sql)
- * - MySQL Connector/J (mysql-connector-j-x.y.z.jar) ne classpath
- *
- * Kompilimi: javac CinemaJDBC.java
- * Ekzekutimi: java -cp .:mysql-connector-j-8.4.0.jar CinemaJDBC (Linux/macOS)
- * java -cp .;mysql-connector-j-8.4.0.jar CinemaJDBC (Windows)
- */
 public class CinemaJDBC {
 
     private static final String URL = "jdbc:mysql://localhost:3306/cinema_db";
