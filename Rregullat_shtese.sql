@@ -7,7 +7,6 @@
 --   #8 anulimi i biletave, #11 zbritja per grupe, #17 historiku i rezervimeve,
 --   #21 perditesimi i profilit, #24 kujtesat per mirembajtje,
 --   #25 njoftimet me email per zhanret e preferuara.
--- Ekzekutohet pasi te jete ekzekutuar Skripta.sql.
 -- =====================================================================
 
 USE cinema_db;

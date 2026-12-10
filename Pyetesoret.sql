@@ -1,6 +1,6 @@
 -- =====================================================================
 -- Pyetesoret.sql  |  Projekti 10: Cinema Ticket Booking System
--- Pjesa 3: pyetesoret (ekzekutohet pasi te jete ekzekutuar Skripta.sql)
+-- Pjesa 3: pyetesoret
 -- =====================================================================
 
 USE cinema_db;
