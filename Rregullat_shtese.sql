@@ -50,13 +50,17 @@ ORDER BY e.next_maintenance;
 
 -- ---------------------------------------------------------------------
 -- #25: Marresit e email-it per shfaqjet e ardhshme te zhanreve te preferuara
+-- Te dhenat e demonstrimit jane shfaqje nga 25-29.11.2026, prandaj data
+-- referuese fiksohet. Ne perdorim real: SET @data_referuese = CURDATE();
 -- ---------------------------------------------------------------------
+SET @data_referuese = '2026-11-26';
+
 SELECT c.name, c.email, m.title, s.screening_date, s.start_time
 FROM Customer c
 JOIN FavoriteGenre fg ON fg.customer_id = c.customer_id
 JOIN Movie m          ON m.genre_id     = fg.genre_id
 JOIN Screening s      ON s.movie_id     = m.movie_id
-WHERE s.screening_date >= CURDATE()
+WHERE s.screening_date >= @data_referuese
 ORDER BY c.name, s.screening_date, s.start_time;
 
 DELIMITER //
