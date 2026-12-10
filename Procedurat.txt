@@ -46,6 +46,7 @@ END //
 -- ---------------------------------------------------------------------
 -- 3) Funksion qe kthen numer te plote
 --    Numri i uleseve te lira per nje shfaqje = kapaciteti i salles - biletat e shitura
+--    (kerkesa #7: ndjekja e disponueshmerise se uleseve)
 -- ---------------------------------------------------------------------
 CREATE FUNCTION fn_available_seats (p_screening_id INT)
 RETURNS INT

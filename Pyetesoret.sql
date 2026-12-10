@@ -36,6 +36,7 @@ ORDER BY num_screenings DESC, h.name;
 
 -- ---------------------------------------------------------------------
 -- Q4: tri tabela + GROUP BY, HAVING, COUNT, SUM
+-- Kerkesa #9 (filmat popullore sipas biletave) dhe #15 (te ardhurat per film)
 -- Biletat e shitura dhe te ardhurat per film (vetem filmat me >= 2 bileta)
 -- ---------------------------------------------------------------------
 SELECT m.title,
@@ -50,6 +51,7 @@ ORDER BY revenue DESC;
 
 -- ---------------------------------------------------------------------
 -- Q5: tri tabela + GROUP BY, HAVING, AVG, COUNT
+-- Kerkesa #16 (vleresimet e klienteve per filmat)
 -- Filmat me vleresim mesatar >= 4 nga te pakten 2 klientë
 -- ---------------------------------------------------------------------
 SELECT m.title,
@@ -80,6 +82,7 @@ ORDER BY total_spent DESC;
 
 -- ---------------------------------------------------------------------
 -- Q7: me shume se tri tabela (5) + GROUP BY, HAVING, COUNT, SUM
+-- Kerkesa #20 (raporti mujor i shitjes se biletave sipas zhanrit)
 -- Raporti mujor i shitjes se biletave sipas zhanrit
 -- ---------------------------------------------------------------------
 SELECT DATE_FORMAT(i.invoice_date, '%Y-%m') AS month,

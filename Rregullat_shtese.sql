@@ -1,7 +1,9 @@
 -- =====================================================================
 -- Rregullat_shtese.sql  |  Projekti 10: Cinema Ticket Booking System
--- SKEDAR SHTESE (opsional, nuk eshte pjese e 10 pikave te seminarit).
--- Mbulon kerkesat e Projektit 10 qe nuk jane shprehur me tabela/kolona:
+-- SKEDAR SHTESE: nuk eshte njera nga 10 pikat e seminarit, por zbaton kerkesat e
+-- Projektit 10 qe nuk shprehen me tabela/kolona. Kerkesat e tjera mbulohen te
+-- Pyetesoret.sql (#9, #15, #20), Procedurat.txt (#7) dhe Skripta.sql (tabelat).
+-- Kerkesat e mbuluara ketu:
 --   #8 anulimi i biletave, #11 zbritja per grupe, #17 historiku i rezervimeve,
 --   #21 perditesimi i profilit, #24 kujtesat per mirembajtje,
 --   #25 njoftimet me email per zhanret e preferuara.
