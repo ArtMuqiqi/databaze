@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE cinema SYSTEM "cinema.dtd">
+<cinema>
+  <genres>
+    <genre id="g1">
+      <name>Sci-Fi</name>
+    </genre>
+    <genre id="g2">
+      <name>Dramë</name>
+    </genre>
+  </genres>
+  <movies>
+    <movie id="m1" genre="g1">
+      <title>Inception</title>
+      <release_date>2010-07-16</release_date>
+      <duration_min>148</duration_min>
+      <language>Anglisht</language>
+    </movie>
+    <movie id="m2" genre="g1">
+      <title>Interstellar</title>
+      <release_date>2014-11-07</release_date>
+      <duration_min>169</duration_min>
+      <language>Anglisht</language>
+    </movie>
+  </movies>
+  <halls>
+    <hall id="h1">
+      <name>Salla 1</name>
+      <capacity>120</capacity>
+    </hall>
+    <hall id="h2">
+      <name>Salla 2</name>
+      <capacity>90</capacity>
+    </hall>
+  </halls>
+  <screenings>
+    <screening id="sc1" hall="h1" movie="m1">
+      <screening_date>2026-11-25</screening_date>
+      <start_time>18:00:00</start_time>
+      <ticket_price>8.00</ticket_price>
+    </screening>
+    <screening id="sc2" hall="h1" movie="m2">
+      <screening_date>2026-11-25</screening_date>
+      <start_time>21:00:00</start_time>
+      <ticket_price>9.00</ticket_price>
+    </screening>
+  </screenings>
+  <customers>
+    <customer id="c1">
+      <name>Arta Krasniqi</name>
+      <phone>+383 44 100 201</phone>
+      <email>arta.krasniqi@example.com</email>
+    </customer>
+    <customer id="c6">
+      <name>Ilir Morina</name>
+      <phone>+383 49 100 206</phone>
+      <email>ilir.morina@example.com</email>
+    </customer>
+  </customers>
+  <favorite_genres>
+    <favorite_genre customer="c1" genre="g1"/>
+    <favorite_genre customer="c1" genre="g2"/>
+  </favorite_genres>
+  <invoices>
+    <invoice id="inv1" customer="c1">
+      <invoice_date>2026-10-28T10:15:00</invoice_date>
+      <discount_percent>0.00</discount_percent>
+      <total_amount>16.00</total_amount>
+    </invoice>
+    <invoice id="inv6" customer="c6">
+      <invoice_date>2026-11-15T09:50:00</invoice_date>
+      <discount_percent>0.00</discount_percent>
+      <total_amount>6.00</total_amount>
+    </invoice>
+  </invoices>
+  <tickets>
+    <ticket id="t1" screening="sc1" customer="c1" invoice="inv1">
+      <seat_number>A5</seat_number>
+      <price>8.00</price>
+    </ticket>
+    <ticket id="t2" screening="sc1" customer="c1" invoice="inv1">
+      <seat_number>A6</seat_number>
+      <price>8.00</price>
+    </ticket>
+  </tickets>
+  <staff_members>
+    <staff id="st2">
+      <name>Besa Kastrati</name>
+      <position>Projektues</position>
+      <salary>800.00</salary>
+    </staff>
+    <staff id="st3">
+      <name>Valon Ahmeti</name>
+      <position>Projektues</position>
+      <salary>800.00</salary>
+    </staff>
+  </staff_members>
+  <screening_staff>
+    <assignment screening="sc1" staff="st2"/>
+    <assignment screening="sc2" staff="st3"/>
+  </screening_staff>
+  <feedbacks>
+    <feedback id="f1" customer="c1" movie="m1">
+      <rating>5</rating>
+      <comment_text>Film i shkëlqyer, skenar shumë i mirë.</comment_text>
+      <feedback_date>2026-09-14</feedback_date>
+    </feedback>
+    <feedback id="f6" customer="c6" movie="m1">
+      <rating>4</rating>
+      <comment_text>Ide shumë origjinale.</comment_text>
+      <feedback_date>2026-10-12</feedback_date>
+    </feedback>
+  </feedbacks>
+  <equipment_list>
+    <equipment id="eq1" hall="h1">
+      <name>Projektori i Sallës 1</name>
+      <type>Projektor</type>
+      <last_maintenance>2026-06-10</last_maintenance>
+      <next_maintenance>2026-12-10</next_maintenance>
+    </equipment>
+    <equipment id="eq2" hall="h1">
+      <name>Sistemi i zërit i Sallës 1</name>
+      <type>Zë</type>
+      <last_maintenance>2026-06-10</last_maintenance>
+      <next_maintenance>2026-12-10</next_maintenance>
+    </equipment>
+  </equipment_list>
+  <equipment_issues>
+    <equipment_issue id="is1" equipment="eq1">
+      <reported_date>2026-10-12</reported_date>
+      <description>Ngjyra e zbehtë në imazhin e projektorit</description>
+      <status>Resolved</status>
+    </equipment_issue>
+    <equipment_issue id="is4" equipment="eq2">
+      <reported_date>2026-09-21</reported_date>
+      <description>Shkëputje e sinjalit audio</description>
+      <status>Resolved</status>
+    </equipment_issue>
+  </equipment_issues>
+</cinema>

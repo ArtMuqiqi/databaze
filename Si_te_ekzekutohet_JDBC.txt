@@ -1,0 +1,76 @@
+SI U EKZEKUTUA CinemaJDBC.java
+==============================
+
+PROBLEMI
+--------
+Java ka vetem ndërfaqen JDBC, por nuk e ka driver-in e MySQL. Pa driver, programi
+nuk lidhet dhe jep gabimin:
+  No suitable driver found for jdbc:mysql://localhost:3306/cinema_db
+Driver-i gjendet te MySQL Connector/J (skedar .jar).
+
+ZGJIDHJA (hapat)
+----------------
+1) Kontrollova versionin e Java:
+
+     java -version
+     (rezultat: java version "25.0.1")
+
+2) Shkarkova driver-in nga Maven Central ne folderin e projektit (PowerShell):
+
+     Invoke-WebRequest -Uri "https://repo1.maven.org/maven2/com/mysql/mysql-connector-j/8.4.0/mysql-connector-j-8.4.0.jar" -OutFile "mysql-connector-j-8.4.0.jar"
+
+   (Mund te shkarkohet edhe manualisht nga https://dev.mysql.com/downloads/connector/j/
+    -> "Platform Independent" -> nxirret .jar nga zip-i.)
+
+3) Kompilova programin:
+
+     javac CinemaJDBC.java
+
+4) Ekzekutova me driver-in ne classpath:
+
+     java -cp ".;mysql-connector-j-8.4.0.jar" CinemaJDBC
+
+   Shenim: ne Windows ndarësi i classpath eshte ";" (ne Linux/macOS eshte ":").
+   Ne PowerShell classpath vendoset ne thonjëza, perndryshe ";" e ndan komanden.
+
+REZULTATI
+---------
+U shfaq "Lidhja me cinema_db u realizua me sukses." dhe u ekzekutuan pyetesoret Q1-Q7.
+
+SHENIM PER SHKRONJEN "ë"
+------------------------
+Ne terminal mund te shfaqet "Dram�" ne vend te "Drame". Eshte problem i kodimit te
+terminalit, jo i kodit apo i bazes. Zgjidhje:
+
+     chcp 65001
+     java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -cp ".;mysql-connector-j-8.4.0.jar" CinemaJDBC
+
+GABIME TE TJERA TE MUNDSHME
+---------------------------
+- Communications link failure / Connection refused -> MySQL nuk po punon
+  (nise sherbimin MySQL80 te Services).
+- Access denied for user 'root' -> fjalekalimi nuk perputhet.
+- Unknown database 'cinema_db' -> nuk eshte ekzekutuar ende Skripta.sql.
+
+NGA VS CODE (butoni Run)
+------------------------
+Butoni Run (play) funksionon vetem nese jar-i eshte i regjistruar ne projekt.
+Per kete krijova skedarin .vscode/settings.json me kete permbajtje:
+
+     {
+       "java.project.referencedLibraries": ["mysql-connector-j-8.4.0.jar"]
+     }
+
+(Alternativ: shto jar-in manualisht te "Referenced Libraries" ne Java Projects -> +.)
+
+Pastaj:
+1) Ctrl+Shift+P -> "Java: Clean Java Language Server Workspace" -> Restart and delete
+   (qe VS Code ta lexoje cilesimin e ri).
+2) Hap CinemaJDBC.java dhe shtyp Run (play) mbi main.
+
+Nese prape nuk punon, perdor terminalin (CinemaJDBC.class eshte tashme i kompiluar,
+prandaj javac nuk duhet perseri, pervecse nese ndryshon kodin):
+
+     java -cp ".;mysql-connector-j-8.4.0.jar" CinemaJDBC
+
+Para se ta nisesh, MySQL duhet te jete i ndezur.

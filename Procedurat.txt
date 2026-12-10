@@ -1,0 +1,74 @@
+-- =====================================================================
+-- Procedurat.txt  |  Projekti 10: Cinema Ticket Booking System
+-- Pjesa 5: procedurat e ruajtura (Stored Procedures) dhe funksioni
+-- SMBD: MySQL 8.0+   (ekzekutohet pasi te jete ekzekutuar Skripta.sql)
+-- =====================================================================
+
+USE cinema_db;
+
+DELIMITER //
+
+-- ---------------------------------------------------------------------
+-- 1) Procedure qe shfaq te dhena nga NJE tabele (Movie)
+--    Filmat e nje zhanri te caktuar
+-- ---------------------------------------------------------------------
+CREATE PROCEDURE sp_movies_by_genre (IN p_genre_id INT)
+BEGIN
+    SELECT movie_id, title, release_date, duration_min
+    FROM Movie
+    WHERE genre_id = p_genre_id
+    ORDER BY release_date;
+END //
+
+-- ---------------------------------------------------------------------
+-- 2) Procedure qe shfaq te dhena nga DY tabela (Screening + Movie)
+--    Shfaqjet e planifikuara per nje film
+-- ---------------------------------------------------------------------
+CREATE PROCEDURE sp_screenings_of_movie (IN p_movie_id INT)
+BEGIN
+    SELECT m.title,
+           s.screening_id,
+           s.hall_id,
+           s.screening_date,
+           s.start_time,
+           s.ticket_price
+    FROM Screening s
+    JOIN Movie m ON m.movie_id = s.movie_id
+    WHERE m.movie_id = p_movie_id
+    ORDER BY s.screening_date, s.start_time;
+END //
+
+-- ---------------------------------------------------------------------
+-- 3) Funksion qe kthen numer te plote
+--    Numri i uleseve te lira per nje shfaqje = kapaciteti i salles - biletat e shitura
+-- ---------------------------------------------------------------------
+CREATE FUNCTION fn_available_seats (p_screening_id INT)
+RETURNS INT
+READS SQL DATA
+BEGIN
+    DECLARE v_capacity INT;
+    DECLARE v_sold     INT;
+
+    SELECT h.capacity
+      INTO v_capacity
+      FROM Screening s
+      JOIN Hall h ON h.hall_id = s.hall_id
+     WHERE s.screening_id = p_screening_id;
+
+    SELECT COUNT(*)
+      INTO v_sold
+      FROM Ticket
+     WHERE screening_id = p_screening_id;
+
+    RETURN COALESCE(v_capacity, 0) - v_sold;
+END //
+
+DELIMITER ;
+
+-- ---------------------------------------------------------------------
+-- THIRRJA (per demonstrim gjate mbrojtjes)
+-- ---------------------------------------------------------------------
+CALL sp_movies_by_genre(1);          -- Sci-Fi: Inception, Interstellar, Dune: Part Two
+CALL sp_screenings_of_movie(2);      -- Interstellar: shfaqja 2, 25.11.2026, 21:00
+SELECT fn_available_seats(2);        -- 120 - 4 = 116
+SELECT fn_available_seats(1) AS free_seats;   -- 120 - 2 = 118

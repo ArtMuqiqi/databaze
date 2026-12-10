@@ -1,0 +1,734 @@
+{
+  "database": "cinema_db",
+  "tables": {
+    "Genre": [
+      {
+        "genre_id": 1,
+        "name": "Sci-Fi"
+      },
+      {
+        "genre_id": 2,
+        "name": "Dramë"
+      },
+      {
+        "genre_id": 3,
+        "name": "Aksion"
+      },
+      {
+        "genre_id": 4,
+        "name": "Thriller"
+      },
+      {
+        "genre_id": 5,
+        "name": "Komedi"
+      },
+      {
+        "genre_id": 6,
+        "name": "Animacion"
+      }
+    ],
+    "Movie": [
+      {
+        "movie_id": 1,
+        "title": "Inception",
+        "genre_id": 1,
+        "release_date": "2010-07-16",
+        "duration_min": 148,
+        "language": "Anglisht"
+      },
+      {
+        "movie_id": 2,
+        "title": "Interstellar",
+        "genre_id": 1,
+        "release_date": "2014-11-07",
+        "duration_min": 169,
+        "language": "Anglisht"
+      },
+      {
+        "movie_id": 3,
+        "title": "The Dark Knight",
+        "genre_id": 3,
+        "release_date": "2008-07-18",
+        "duration_min": 152,
+        "language": "Anglisht"
+      },
+      {
+        "movie_id": 4,
+        "title": "Parasite",
+        "genre_id": 4,
+        "release_date": "2019-05-30",
+        "duration_min": 132,
+        "language": "Koreanisht"
+      },
+      {
+        "movie_id": 5,
+        "title": "Joker",
+        "genre_id": 2,
+        "release_date": "2019-10-04",
+        "duration_min": 122,
+        "language": "Anglisht"
+      },
+      {
+        "movie_id": 6,
+        "title": "Oppenheimer",
+        "genre_id": 2,
+        "release_date": "2023-07-21",
+        "duration_min": 180,
+        "language": "Anglisht"
+      },
+      {
+        "movie_id": 7,
+        "title": "Dune: Part Two",
+        "genre_id": 1,
+        "release_date": "2024-03-01",
+        "duration_min": 166,
+        "language": "Anglisht"
+      },
+      {
+        "movie_id": 8,
+        "title": "Gladiator",
+        "genre_id": 3,
+        "release_date": "2000-05-05",
+        "duration_min": 155,
+        "language": "Anglisht"
+      },
+      {
+        "movie_id": 9,
+        "title": "Forrest Gump",
+        "genre_id": 2,
+        "release_date": "1994-07-06",
+        "duration_min": 142,
+        "language": "Anglisht"
+      },
+      {
+        "movie_id": 10,
+        "title": "Shrek",
+        "genre_id": 6,
+        "release_date": "2001-05-18",
+        "duration_min": 90,
+        "language": "Anglisht"
+      }
+    ],
+    "Hall": [
+      {
+        "hall_id": 1,
+        "name": "Salla 1",
+        "capacity": 120
+      },
+      {
+        "hall_id": 2,
+        "name": "Salla 2",
+        "capacity": 90
+      },
+      {
+        "hall_id": 3,
+        "name": "Salla VIP",
+        "capacity": 40
+      },
+      {
+        "hall_id": 4,
+        "name": "Salla Premium",
+        "capacity": 60
+      }
+    ],
+    "Screening": [
+      {
+        "screening_id": 1,
+        "hall_id": 1,
+        "movie_id": 1,
+        "screening_date": "2026-11-25",
+        "start_time": "18:00:00",
+        "ticket_price": 8.0,
+        "event_type": null
+      },
+      {
+        "screening_id": 2,
+        "hall_id": 1,
+        "movie_id": 2,
+        "screening_date": "2026-11-25",
+        "start_time": "21:00:00",
+        "ticket_price": 9.0,
+        "event_type": null
+      },
+      {
+        "screening_id": 3,
+        "hall_id": 2,
+        "movie_id": 3,
+        "screening_date": "2026-11-26",
+        "start_time": "15:00:00",
+        "ticket_price": 6.0,
+        "event_type": null
+      },
+      {
+        "screening_id": 4,
+        "hall_id": 2,
+        "movie_id": 4,
+        "screening_date": "2026-11-26",
+        "start_time": "20:00:00",
+        "ticket_price": 9.0,
+        "event_type": null
+      },
+      {
+        "screening_id": 5,
+        "hall_id": 3,
+        "movie_id": 6,
+        "screening_date": "2026-11-27",
+        "start_time": "19:00:00",
+        "ticket_price": 10.0,
+        "event_type": "Exclusive"
+      },
+      {
+        "screening_id": 6,
+        "hall_id": 3,
+        "movie_id": 5,
+        "screening_date": "2026-11-27",
+        "start_time": "22:30:00",
+        "ticket_price": 7.0,
+        "event_type": null
+      },
+      {
+        "screening_id": 7,
+        "hall_id": 4,
+        "movie_id": 7,
+        "screening_date": "2026-11-28",
+        "start_time": "18:30:00",
+        "ticket_price": 9.5,
+        "event_type": "Premiere"
+      },
+      {
+        "screening_id": 8,
+        "hall_id": 1,
+        "movie_id": 8,
+        "screening_date": "2026-11-28",
+        "start_time": "14:00:00",
+        "ticket_price": 6.5,
+        "event_type": null
+      },
+      {
+        "screening_id": 9,
+        "hall_id": 2,
+        "movie_id": 9,
+        "screening_date": "2026-11-29",
+        "start_time": "17:00:00",
+        "ticket_price": 7.0,
+        "event_type": null
+      },
+      {
+        "screening_id": 10,
+        "hall_id": 4,
+        "movie_id": 10,
+        "screening_date": "2026-11-29",
+        "start_time": "12:00:00",
+        "ticket_price": 5.0,
+        "event_type": null
+      }
+    ],
+    "Customer": [
+      {
+        "customer_id": 1,
+        "name": "Arta Krasniqi",
+        "phone": "+383 44 100 201",
+        "email": "arta.krasniqi@example.com"
+      },
+      {
+        "customer_id": 2,
+        "name": "Blerim Gashi",
+        "phone": "+383 44 100 202",
+        "email": "blerim.gashi@example.com"
+      },
+      {
+        "customer_id": 3,
+        "name": "Drita Berisha",
+        "phone": "+383 45 100 203",
+        "email": "drita.berisha@example.com"
+      },
+      {
+        "customer_id": 4,
+        "name": "Fatos Hoxha",
+        "phone": "+383 45 100 204",
+        "email": "fatos.hoxha@example.com"
+      },
+      {
+        "customer_id": 5,
+        "name": "Gentiana Rama",
+        "phone": "+383 49 100 205",
+        "email": "gentiana.rama@example.com"
+      },
+      {
+        "customer_id": 6,
+        "name": "Ilir Morina",
+        "phone": "+383 49 100 206",
+        "email": "ilir.morina@example.com"
+      },
+      {
+        "customer_id": 7,
+        "name": "Jeta Shala",
+        "phone": "+383 44 100 207",
+        "email": "jeta.shala@example.com"
+      },
+      {
+        "customer_id": 8,
+        "name": "Kushtrim Bytyqi",
+        "phone": "+383 45 100 208",
+        "email": "kushtrim.bytyqi@example.com"
+      },
+      {
+        "customer_id": 9,
+        "name": "Lirie Kelmendi",
+        "phone": "+383 49 100 209",
+        "email": "lirie.kelmendi@example.com"
+      },
+      {
+        "customer_id": 10,
+        "name": "Mentor Zeqiri",
+        "phone": "+383 44 100 210",
+        "email": "mentor.zeqiri@example.com"
+      }
+    ],
+    "FavoriteGenre": [
+      {
+        "customer_id": 1,
+        "genre_id": 1
+      },
+      {
+        "customer_id": 1,
+        "genre_id": 2
+      },
+      {
+        "customer_id": 2,
+        "genre_id": 1
+      },
+      {
+        "customer_id": 3,
+        "genre_id": 2
+      },
+      {
+        "customer_id": 4,
+        "genre_id": 3
+      },
+      {
+        "customer_id": 5,
+        "genre_id": 4
+      },
+      {
+        "customer_id": 6,
+        "genre_id": 3
+      },
+      {
+        "customer_id": 7,
+        "genre_id": 5
+      },
+      {
+        "customer_id": 8,
+        "genre_id": 6
+      },
+      {
+        "customer_id": 9,
+        "genre_id": 2
+      }
+    ],
+    "Invoice": [
+      {
+        "invoice_id": 1,
+        "customer_id": 1,
+        "invoice_date": "2026-10-28 10:15:00",
+        "discount_percent": 0.0,
+        "total_amount": 16.0
+      },
+      {
+        "invoice_id": 2,
+        "customer_id": 2,
+        "invoice_date": "2026-11-05 18:40:00",
+        "discount_percent": 10.0,
+        "total_amount": 32.4
+      },
+      {
+        "invoice_id": 3,
+        "customer_id": 3,
+        "invoice_date": "2026-11-08 12:05:00",
+        "discount_percent": 0.0,
+        "total_amount": 9.0
+      },
+      {
+        "invoice_id": 4,
+        "customer_id": 4,
+        "invoice_date": "2026-11-10 16:30:00",
+        "discount_percent": 0.0,
+        "total_amount": 10.0
+      },
+      {
+        "invoice_id": 5,
+        "customer_id": 5,
+        "invoice_date": "2026-11-12 19:20:00",
+        "discount_percent": 0.0,
+        "total_amount": 9.5
+      },
+      {
+        "invoice_id": 6,
+        "customer_id": 6,
+        "invoice_date": "2026-11-15 09:50:00",
+        "discount_percent": 0.0,
+        "total_amount": 6.0
+      }
+    ],
+    "Ticket": [
+      {
+        "ticket_id": 1,
+        "screening_id": 1,
+        "customer_id": 1,
+        "invoice_id": 1,
+        "seat_number": "A5",
+        "price": 8.0
+      },
+      {
+        "ticket_id": 2,
+        "screening_id": 1,
+        "customer_id": 1,
+        "invoice_id": 1,
+        "seat_number": "A6",
+        "price": 8.0
+      },
+      {
+        "ticket_id": 3,
+        "screening_id": 2,
+        "customer_id": 2,
+        "invoice_id": 2,
+        "seat_number": "B1",
+        "price": 9.0
+      },
+      {
+        "ticket_id": 4,
+        "screening_id": 2,
+        "customer_id": 2,
+        "invoice_id": 2,
+        "seat_number": "B2",
+        "price": 9.0
+      },
+      {
+        "ticket_id": 5,
+        "screening_id": 2,
+        "customer_id": 2,
+        "invoice_id": 2,
+        "seat_number": "B3",
+        "price": 9.0
+      },
+      {
+        "ticket_id": 6,
+        "screening_id": 2,
+        "customer_id": 2,
+        "invoice_id": 2,
+        "seat_number": "B4",
+        "price": 9.0
+      },
+      {
+        "ticket_id": 7,
+        "screening_id": 4,
+        "customer_id": 3,
+        "invoice_id": 3,
+        "seat_number": "C3",
+        "price": 9.0
+      },
+      {
+        "ticket_id": 8,
+        "screening_id": 5,
+        "customer_id": 4,
+        "invoice_id": 4,
+        "seat_number": "D7",
+        "price": 10.0
+      },
+      {
+        "ticket_id": 9,
+        "screening_id": 7,
+        "customer_id": 5,
+        "invoice_id": 5,
+        "seat_number": "E2",
+        "price": 9.5
+      },
+      {
+        "ticket_id": 10,
+        "screening_id": 3,
+        "customer_id": 6,
+        "invoice_id": 6,
+        "seat_number": "F1",
+        "price": 6.0
+      }
+    ],
+    "Staff": [
+      {
+        "staff_id": 1,
+        "name": "Agron Dervishi",
+        "position": "Menaxher",
+        "salary": 1200.0
+      },
+      {
+        "staff_id": 2,
+        "name": "Besa Kastrati",
+        "position": "Projektues",
+        "salary": 800.0
+      },
+      {
+        "staff_id": 3,
+        "name": "Valon Ahmeti",
+        "position": "Projektues",
+        "salary": 800.0
+      },
+      {
+        "staff_id": 4,
+        "name": "Teuta Mehmeti",
+        "position": "Arkëtar",
+        "salary": 600.0
+      },
+      {
+        "staff_id": 5,
+        "name": "Ardit Sylejmani",
+        "position": "Shoqërues",
+        "salary": 550.0
+      },
+      {
+        "staff_id": 6,
+        "name": "Mirlinda Gjoka",
+        "position": "Shoqërues",
+        "salary": 550.0
+      },
+      {
+        "staff_id": 7,
+        "name": "Shpend Rexhepi",
+        "position": "Teknik",
+        "salary": 900.0
+      },
+      {
+        "staff_id": 8,
+        "name": "Rina Haziri",
+        "position": "Arkëtar",
+        "salary": 600.0
+      }
+    ],
+    "ScreeningStaff": [
+      {
+        "screening_id": 1,
+        "staff_id": 2
+      },
+      {
+        "screening_id": 1,
+        "staff_id": 5
+      },
+      {
+        "screening_id": 2,
+        "staff_id": 3
+      },
+      {
+        "screening_id": 2,
+        "staff_id": 6
+      },
+      {
+        "screening_id": 3,
+        "staff_id": 2
+      },
+      {
+        "screening_id": 4,
+        "staff_id": 3
+      },
+      {
+        "screening_id": 5,
+        "staff_id": 2
+      },
+      {
+        "screening_id": 5,
+        "staff_id": 7
+      },
+      {
+        "screening_id": 7,
+        "staff_id": 1
+      },
+      {
+        "screening_id": 7,
+        "staff_id": 3
+      }
+    ],
+    "Feedback": [
+      {
+        "feedback_id": 1,
+        "customer_id": 1,
+        "movie_id": 1,
+        "rating": 5,
+        "comment_text": "Film i shkëlqyer, skenar shumë i mirë.",
+        "feedback_date": "2026-09-14"
+      },
+      {
+        "feedback_id": 2,
+        "customer_id": 2,
+        "movie_id": 2,
+        "rating": 5,
+        "comment_text": "Muzika dhe pamjet janë të jashtëzakonshme.",
+        "feedback_date": "2026-09-20"
+      },
+      {
+        "feedback_id": 3,
+        "customer_id": 3,
+        "movie_id": 4,
+        "rating": 5,
+        "comment_text": "Një nga filmat më të mirë që kam parë.",
+        "feedback_date": "2026-10-02"
+      },
+      {
+        "feedback_id": 4,
+        "customer_id": 4,
+        "movie_id": 3,
+        "rating": 4,
+        "comment_text": "Interpretim shumë i mirë i aktorëve.",
+        "feedback_date": "2026-10-05"
+      },
+      {
+        "feedback_id": 5,
+        "customer_id": 5,
+        "movie_id": 5,
+        "rating": 3,
+        "comment_text": "Interesant, por disi i rëndë.",
+        "feedback_date": "2026-10-09"
+      },
+      {
+        "feedback_id": 6,
+        "customer_id": 6,
+        "movie_id": 1,
+        "rating": 4,
+        "comment_text": "Ide shumë origjinale.",
+        "feedback_date": "2026-10-12"
+      },
+      {
+        "feedback_id": 7,
+        "customer_id": 7,
+        "movie_id": 2,
+        "rating": 4,
+        "comment_text": "Më pëlqeu, por ishte pak i gjatë.",
+        "feedback_date": "2026-10-18"
+      },
+      {
+        "feedback_id": 8,
+        "customer_id": 8,
+        "movie_id": 6,
+        "rating": 3,
+        "comment_text": "Shumë dialog, ritëm i ngadaltë.",
+        "feedback_date": "2026-10-25"
+      },
+      {
+        "feedback_id": 9,
+        "customer_id": 9,
+        "movie_id": 9,
+        "rating": 5,
+        "comment_text": "Histori që të prek, e rekomandoj.",
+        "feedback_date": "2026-11-01"
+      },
+      {
+        "feedback_id": 10,
+        "customer_id": 10,
+        "movie_id": 1,
+        "rating": 3,
+        "comment_text": "Pjesa e mesit ishte e ngatërruar.",
+        "feedback_date": "2026-11-03"
+      }
+    ],
+    "Equipment": [
+      {
+        "equipment_id": 1,
+        "hall_id": 1,
+        "type": "Projektor",
+        "name": "Projektori i Sallës 1",
+        "last_maintenance": "2026-06-10",
+        "next_maintenance": "2026-12-10"
+      },
+      {
+        "equipment_id": 2,
+        "hall_id": 1,
+        "type": "Zë",
+        "name": "Sistemi i zërit i Sallës 1",
+        "last_maintenance": "2026-06-10",
+        "next_maintenance": "2026-12-10"
+      },
+      {
+        "equipment_id": 3,
+        "hall_id": 2,
+        "type": "Projektor",
+        "name": "Projektori i Sallës 2",
+        "last_maintenance": "2026-07-02",
+        "next_maintenance": "2027-01-02"
+      },
+      {
+        "equipment_id": 4,
+        "hall_id": 2,
+        "type": "Zë",
+        "name": "Sistemi i zërit i Sallës 2",
+        "last_maintenance": "2026-07-02",
+        "next_maintenance": "2027-01-02"
+      },
+      {
+        "equipment_id": 5,
+        "hall_id": 3,
+        "type": "Projektor",
+        "name": "Projektori i Sallës VIP",
+        "last_maintenance": "2026-05-20",
+        "next_maintenance": "2026-11-30"
+      },
+      {
+        "equipment_id": 6,
+        "hall_id": 3,
+        "type": "Zë",
+        "name": "Sistemi i zërit i Sallës VIP",
+        "last_maintenance": "2026-05-20",
+        "next_maintenance": "2026-11-30"
+      },
+      {
+        "equipment_id": 7,
+        "hall_id": 4,
+        "type": "Projektor",
+        "name": "Projektori i Sallës Premium",
+        "last_maintenance": "2026-08-15",
+        "next_maintenance": "2027-02-15"
+      },
+      {
+        "equipment_id": 8,
+        "hall_id": 4,
+        "type": "Zë",
+        "name": "Sistemi i zërit i Sallës Premium",
+        "last_maintenance": "2026-08-15",
+        "next_maintenance": "2027-02-15"
+      }
+    ],
+    "EquipmentIssue": [
+      {
+        "issue_id": 1,
+        "equipment_id": 1,
+        "reported_date": "2026-10-12",
+        "description": "Ngjyra e zbehtë në imazhin e projektorit",
+        "status": "Resolved"
+      },
+      {
+        "issue_id": 2,
+        "equipment_id": 4,
+        "reported_date": "2026-11-02",
+        "description": "Zhurmë në altoparlantin e majtë",
+        "status": "Open"
+      },
+      {
+        "issue_id": 3,
+        "equipment_id": 5,
+        "reported_date": "2026-11-10",
+        "description": "Projektori mbinxehet pas dy orësh",
+        "status": "Open"
+      },
+      {
+        "issue_id": 4,
+        "equipment_id": 2,
+        "reported_date": "2026-09-21",
+        "description": "Shkëputje e sinjalit audio",
+        "status": "Resolved"
+      },
+      {
+        "issue_id": 5,
+        "equipment_id": 7,
+        "reported_date": "2026-11-15",
+        "description": "Imazh i prerë në skajin e ekranit",
+        "status": "Open"
+      }
+    ]
+  }
+}

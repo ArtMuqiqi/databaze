@@ -1,0 +1,154 @@
+=====================================================================
+Pyetesoret_XPath_XQuery.txt  |  Projekti 10: Cinema Ticket Booking System
+Pjesa 9: pyetesoret e pikes 3 mbi dokumentin cinema.xml (DTD: cinema.dtd)
+=====================================================================
+
+SHENIM: cinema.xml permban 2 rreshta per tabele (sipas udhezimeve), prandaj rezultatet
+jane te vogla. Per Q3 pragu eshte >= 2 (ne XML ka vetem 2 shfaqje, te dyja te Salles 1);
+ne SQL pragu ishte >= 3. Pjesa A eshte XPath 1.0, pjesa B eshte XQuery 1.0/3.0
+(BaseX, Saxon, oXygen, etj.).
+
+
+#####################################################################
+A) XPATH
+#####################################################################
+
+-- Q1: filmat me kohezgjatje mbi 150 minuta
+/cinema/movies/movie[duration_min > 150]/title
+   --> Interstellar
+
+-- Q2: filmat me zhanrin perkates (zhanri i filmit "Inception", lidhja movie/@genre -> genre/@id)
+/cinema/genres/genre[@id = /cinema/movies/movie[title = 'Inception']/@genre]/name
+   --> Sci-Fi
+
+-- Q2 (te gjithe filmat qe i perkasin zhanrit "Sci-Fi")
+/cinema/movies/movie[@genre = /cinema/genres/genre[name = 'Sci-Fi']/@id]/title
+   --> Inception, Interstellar
+
+-- Q3: numri i shfaqjeve ne Sallen 1 (COUNT)
+count(/cinema/screenings/screening[@hall = /cinema/halls/hall[name = 'Salla 1']/@id])
+   --> 2
+
+-- Q4: biletat e shitura dhe te ardhurat per filmin "Inception" (3 tabela: movie, screening, ticket)
+count(/cinema/tickets/ticket[@screening = /cinema/screenings/screening[@movie = /cinema/movies/movie[title = 'Inception']/@id]/@id])
+   --> 2
+sum(/cinema/tickets/ticket[@screening = /cinema/screenings/screening[@movie = /cinema/movies/movie[title = 'Inception']/@id]/@id]/price)
+   --> 16
+
+-- Q5: vleresimi mesatar per "Inception" (AVG = shuma / numri)
+sum(/cinema/feedbacks/feedback[@movie = 'm1']/rating) div count(/cinema/feedbacks/feedback[@movie = 'm1'])
+   --> 4.5
+
+-- Q6: numri i biletave te klientit "Arta Krasniqi"
+count(/cinema/tickets/ticket[@customer = /cinema/customers/customer[name = 'Arta Krasniqi']/@id])
+   --> 2
+
+-- Q7: te ardhurat nga biletat e filmave te zhanrit Sci-Fi per faturat e tetorit 2026
+sum(/cinema/tickets/ticket[
+      @invoice = /cinema/invoices/invoice[starts-with(invoice_date, '2026-10')]/@id
+  and @screening = /cinema/screenings/screening[
+                     @movie = /cinema/movies/movie[
+                                @genre = /cinema/genres/genre[name = 'Sci-Fi']/@id]/@id]/@id]/price)
+   --> 16
+
+
+#####################################################################
+B) XQUERY  (GROUP BY / HAVING realizohen me FLWOR, count(), sum(), avg())
+#####################################################################
+
+-- Q1 ---------------------------------------------------------------
+for $m in doc("cinema.xml")//movie[duration_min > 150]
+order by xs:integer($m/duration_min) descending
+return
+  <movie>{ $m/title, $m/release_date, $m/duration_min }</movie>
+
+-- Q2 ---------------------------------------------------------------
+for $m in doc("cinema.xml")//movie
+let $g := doc("cinema.xml")//genre[@id = $m/@genre]
+order by string($g/name), string($m/title)
+return
+  <row>
+    { $m/title }
+    <genre>{ string($g/name) }</genre>
+    { $m/release_date }
+  </row>
+
+-- Q3 (GROUP BY hall, HAVING COUNT(*) >= 2) ----------------------------
+for $h in doc("cinema.xml")//hall
+let $n := count(doc("cinema.xml")//screening[@hall = $h/@id])
+where $n >= 2
+order by $n descending, string($h/name)
+return
+  <row>
+    <hall>{ string($h/name) }</hall>
+    <num_screenings>{ $n }</num_screenings>
+  </row>
+
+-- Q4 (GROUP BY movie, HAVING COUNT >= 2) ------------------------------
+for $m in doc("cinema.xml")//movie
+let $t := doc("cinema.xml")//ticket[
+            @screening = doc("cinema.xml")//screening[@movie = $m/@id]/@id]
+where count($t) >= 2
+order by sum($t/price) descending
+return
+  <row>
+    <title>{ string($m/title) }</title>
+    <tickets_sold>{ count($t) }</tickets_sold>
+    <revenue>{ sum($t/price) }</revenue>
+  </row>
+
+-- Q5 (GROUP BY movie, HAVING COUNT >= 2 AND AVG >= 4) ------------------
+for $m in doc("cinema.xml")//movie
+let $f := doc("cinema.xml")//feedback[@movie = $m/@id]
+let $avg := avg($f/rating)
+where count($f) >= 2 and $avg >= 4
+order by $avg descending
+return
+  <row>
+    <title>{ string($m/title) }</title>
+    <genre>{ string(doc("cinema.xml")//genre[@id = $m/@genre]/name) }</genre>
+    <num_reviews>{ count($f) }</num_reviews>
+    <avg_rating>{ $avg }</avg_rating>
+  </row>
+
+-- Q6 (GROUP BY customer, HAVING COUNT(tickets) >= 2) -------------------
+for $c in doc("cinema.xml")//customer
+let $inv := doc("cinema.xml")//invoice[@customer = $c/@id]
+let $t   := doc("cinema.xml")//ticket[@invoice = $inv/@id]
+where count($t) >= 2
+order by sum($t/price) descending
+return
+  <row>
+    <name>{ string($c/name) }</name>
+    <num_invoices>{ count(distinct-values($t/@invoice)) }</num_invoices>
+    <num_tickets>{ count($t) }</num_tickets>
+    <total_spent>{ sum($t/price) }</total_spent>
+  </row>
+
+-- Q7 (GROUP BY muaj, zhanri; HAVING SUM(price) > 5) --------------------
+for $month in distinct-values(doc("cinema.xml")//invoice/substring(invoice_date, 1, 7))
+for $g in doc("cinema.xml")//genre
+let $t := doc("cinema.xml")//ticket[
+            @invoice = doc("cinema.xml")//invoice[substring(invoice_date, 1, 7) = $month]/@id
+        and @screening = doc("cinema.xml")//screening[
+              @movie = doc("cinema.xml")//movie[@genre = $g/@id]/@id]/@id]
+where sum($t/price) > 5
+order by $month, sum($t/price) descending
+return
+  <row>
+    <month>{ $month }</month>
+    <genre>{ string($g/name) }</genre>
+    <tickets_sold>{ count($t) }</tickets_sold>
+    <revenue>{ sum($t/price) }</revenue>
+  </row>
+
+#####################################################################
+Rezultatet e pritura mbi cinema.xml
+#####################################################################
+Q1: Interstellar (169 min)
+Q2: Inception - Sci-Fi;  Interstellar - Sci-Fi
+Q3: Salla 1 - 2
+Q4: Inception - 2 bileta - 16
+Q5: Inception - Sci-Fi - 2 vleresime - 4.5
+Q6: Arta Krasniqi - 1 fature - 2 bileta - 16
+Q7: 2026-10 - Sci-Fi - 2 bileta - 16

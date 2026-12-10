@@ -1,0 +1,113 @@
+<!-- cinema.dtd : DTD per bazen e te dhenave XML "Cinema Ticket Booking System" -->
+
+<!ELEMENT cinema (genres, movies, halls, screenings, customers, favorite_genres,
+                  invoices, tickets, staff_members, screening_staff, feedbacks,
+                  equipment_list, equipment_issues)>
+
+<!-- Genre -->
+<!ELEMENT genres (genre+)>
+<!ELEMENT genre (name)>
+<!ATTLIST genre id ID #REQUIRED>
+
+<!-- Movie: genre -> Genre -->
+<!ELEMENT movies (movie+)>
+<!ELEMENT movie (title, release_date, duration_min, language)>
+<!ATTLIST movie id ID #REQUIRED
+                genre IDREF #REQUIRED>
+
+<!-- Hall -->
+<!ELEMENT halls (hall+)>
+<!ELEMENT hall (name, capacity)>
+<!ATTLIST hall id ID #REQUIRED>
+
+<!-- Screening: hall -> Hall, movie -> Movie; event_type mungon kur shfaqja eshte e zakonshme -->
+<!ELEMENT screenings (screening+)>
+<!ELEMENT screening (screening_date, start_time, ticket_price, event_type?)>
+<!ATTLIST screening id ID #REQUIRED
+                    hall IDREF #REQUIRED
+                    movie IDREF #REQUIRED>
+
+<!-- Customer -->
+<!ELEMENT customers (customer+)>
+<!ELEMENT customer (name, phone, email)>
+<!ATTLIST customer id ID #REQUIRED>
+
+<!-- FavoriteGenre (m-n Customer - Genre) -->
+<!ELEMENT favorite_genres (favorite_genre+)>
+<!ELEMENT favorite_genre EMPTY>
+<!ATTLIST favorite_genre customer IDREF #REQUIRED
+                         genre IDREF #REQUIRED>
+
+<!-- Invoice: customer -> Customer -->
+<!ELEMENT invoices (invoice+)>
+<!ELEMENT invoice (invoice_date, discount_percent, total_amount)>
+<!ATTLIST invoice id ID #REQUIRED
+                  customer IDREF #REQUIRED>
+
+<!-- Ticket: screening -> Screening, customer -> Customer, invoice -> Invoice -->
+<!ELEMENT tickets (ticket+)>
+<!ELEMENT ticket (seat_number, price)>
+<!ATTLIST ticket id ID #REQUIRED
+                 screening IDREF #REQUIRED
+                 customer IDREF #REQUIRED
+                 invoice IDREF #REQUIRED>
+
+<!-- Staff -->
+<!ELEMENT staff_members (staff+)>
+<!ELEMENT staff (name, position, salary)>
+<!ATTLIST staff id ID #REQUIRED>
+
+<!-- ScreeningStaff (m-n Screening - Staff) -->
+<!ELEMENT screening_staff (assignment+)>
+<!ELEMENT assignment EMPTY>
+<!ATTLIST assignment screening IDREF #REQUIRED
+                     staff IDREF #REQUIRED>
+
+<!-- Feedback: customer -> Customer, movie -> Movie -->
+<!ELEMENT feedbacks (feedback+)>
+<!ELEMENT feedback (rating, comment_text?, feedback_date)>
+<!ATTLIST feedback id ID #REQUIRED
+                   customer IDREF #REQUIRED
+                   movie IDREF #REQUIRED>
+
+<!-- Equipment: hall -> Hall -->
+<!ELEMENT equipment_list (equipment+)>
+<!ELEMENT equipment (name, type, last_maintenance, next_maintenance)>
+<!ATTLIST equipment id ID #REQUIRED
+                    hall IDREF #REQUIRED>
+
+<!-- EquipmentIssue: equipment -> Equipment -->
+<!ELEMENT equipment_issues (equipment_issue+)>
+<!ELEMENT equipment_issue (reported_date, description, status)>
+<!ATTLIST equipment_issue id ID #REQUIRED
+                          equipment IDREF #REQUIRED>
+
+<!-- elementet e tekstit -->
+<!ELEMENT name (#PCDATA)>
+<!ELEMENT title (#PCDATA)>
+<!ELEMENT release_date (#PCDATA)>
+<!ELEMENT duration_min (#PCDATA)>
+<!ELEMENT language (#PCDATA)>
+<!ELEMENT capacity (#PCDATA)>
+<!ELEMENT screening_date (#PCDATA)>
+<!ELEMENT start_time (#PCDATA)>
+<!ELEMENT ticket_price (#PCDATA)>
+<!ELEMENT event_type (#PCDATA)>
+<!ELEMENT phone (#PCDATA)>
+<!ELEMENT email (#PCDATA)>
+<!ELEMENT invoice_date (#PCDATA)>
+<!ELEMENT discount_percent (#PCDATA)>
+<!ELEMENT total_amount (#PCDATA)>
+<!ELEMENT seat_number (#PCDATA)>
+<!ELEMENT price (#PCDATA)>
+<!ELEMENT position (#PCDATA)>
+<!ELEMENT salary (#PCDATA)>
+<!ELEMENT rating (#PCDATA)>
+<!ELEMENT comment_text (#PCDATA)>
+<!ELEMENT feedback_date (#PCDATA)>
+<!ELEMENT type (#PCDATA)>
+<!ELEMENT last_maintenance (#PCDATA)>
+<!ELEMENT next_maintenance (#PCDATA)>
+<!ELEMENT reported_date (#PCDATA)>
+<!ELEMENT description (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
