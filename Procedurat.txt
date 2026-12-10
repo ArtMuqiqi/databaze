@@ -71,7 +71,7 @@ END //
 DELIMITER ;
 
 -- ---------------------------------------------------------------------
--- THIRRJA (per demonstrim gjate mbrojtjes)
+-- Thirrja per demonstrim
 -- ---------------------------------------------------------------------
 CALL sp_movies_by_genre(1);          -- Sci-Fi: Inception, Interstellar, Dune: Part Two
 CALL sp_screenings_of_movie(2);      -- Interstellar: shfaqja 2, 25.11.2026, 21:00

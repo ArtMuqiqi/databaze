@@ -141,7 +141,7 @@ END //
 
 DELIMITER ;
 
--- Thirrje demonstruese:
+-- Thirrja per demonstrim:
 -- SELECT * FROM v_booking_history WHERE customer_id = 1;
 -- SELECT fn_group_discount(4);        -- 10.00
 -- CALL sp_cancel_ticket(10);
