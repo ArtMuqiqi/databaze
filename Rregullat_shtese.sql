@@ -138,6 +138,7 @@ END //
 DELIMITER ;
 
 -- Thirrje demonstruese:
+-- SELECT * FROM v_booking_history WHERE customer_id = 1;
 -- SELECT fn_group_discount(4);        -- 10.00
 -- CALL sp_cancel_ticket(10);
 -- CALL sp_update_customer_profile(1, '+383 44 999 999', NULL);
