@@ -1,7 +1,6 @@
 -- =====================================================================
 -- Procedurat.txt  |  Projekti 10: Cinema Ticket Booking System
 -- Pjesa 5: procedurat e ruajtura (Stored Procedures) dhe funksioni
--- SMBD: MySQL 8.0+
 -- =====================================================================
 
 USE cinema_db;

@@ -1,6 +1,6 @@
 -- =====================================================================
 -- Skripta.sql  |  Projekti 10: Cinema Ticket Booking System
--- SMBD: MySQL 8.0+   |   Pjesa 2 (krijimi i tabelave) dhe Pjesa 4
+-- Pjesa 2 (krijimi i tabelave) dhe Pjesa 4
 -- =====================================================================
 
 DROP DATABASE IF EXISTS cinema_db;
