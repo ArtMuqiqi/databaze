@@ -44,28 +44,27 @@ END //
 
 -- ---------------------------------------------------------------------
 -- 3) Funksion qe kthen numer te plote
---    Numri i uleseve te lira per nje shfaqje = kapaciteti i salles - biletat e shitura
+--    Numri i uleseve te lira per nje shfaqje: ulëset e salles se shfaqjes
+--    per te cilat nuk ekziston bilete per ate shfaqje
 --    (kerkesa #7: ndjekja e disponueshmerise se uleseve)
 -- ---------------------------------------------------------------------
 CREATE FUNCTION fn_available_seats (p_screening_id INT)
 RETURNS INT
 READS SQL DATA
 BEGIN
-    DECLARE v_capacity INT;
-    DECLARE v_sold     INT;
-
-    SELECT h.capacity
-      INTO v_capacity
-      FROM Screening s
-      JOIN Hall h ON h.hall_id = s.hall_id
-     WHERE s.screening_id = p_screening_id;
+    DECLARE v_free INT;
 
     SELECT COUNT(*)
-      INTO v_sold
-      FROM Ticket
-     WHERE screening_id = p_screening_id;
+      INTO v_free
+      FROM Screening s
+      JOIN Seat se ON se.hall_id = s.hall_id
+     WHERE s.screening_id = p_screening_id
+       AND NOT EXISTS (SELECT 1
+                         FROM Ticket t
+                        WHERE t.screening_id = s.screening_id
+                          AND t.seat_id      = se.seat_id);
 
-    RETURN COALESCE(v_capacity, 0) - v_sold;
+    RETURN v_free;
 END //
 
 DELIMITER ;

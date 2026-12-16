@@ -1,6 +1,6 @@
 <!-- cinema.dtd : DTD per bazen e te dhenave XML "Cinema Ticket Booking System" -->
 
-<!ELEMENT cinema (genres, movies, halls, screenings, customers, favorite_genres,
+<!ELEMENT cinema (genres, movies, halls, seats, screenings, customers, favorite_genres,
                   invoices, tickets, staff_members, screening_staff, feedbacks,
                   equipment_list, equipment_issues)>
 
@@ -19,6 +19,12 @@
 <!ELEMENT halls (hall+)>
 <!ELEMENT hall (name, capacity)>
 <!ATTLIST hall id ID #REQUIRED>
+
+<!-- Seat: hall -> Hall -->
+<!ELEMENT seats (seat+)>
+<!ELEMENT seat (seat_row, seat_no)>
+<!ATTLIST seat id ID #REQUIRED
+               hall IDREF #REQUIRED>
 
 <!-- Screening: hall -> Hall, movie -> Movie; event_type mungon kur shfaqja eshte e zakonshme -->
 <!ELEMENT screenings (screening+)>
@@ -44,13 +50,14 @@
 <!ATTLIST invoice id ID #REQUIRED
                   customer IDREF #REQUIRED>
 
-<!-- Ticket: screening -> Screening, customer -> Customer, invoice -> Invoice -->
+<!-- Ticket: screening -> Screening, invoice -> Invoice, seat -> Seat
+     (klienti i biletes merret permes fatures: invoice/@customer) -->
 <!ELEMENT tickets (ticket+)>
-<!ELEMENT ticket (seat_number, price)>
+<!ELEMENT ticket (price)>
 <!ATTLIST ticket id ID #REQUIRED
                  screening IDREF #REQUIRED
-                 customer IDREF #REQUIRED
-                 invoice IDREF #REQUIRED>
+                 invoice IDREF #REQUIRED
+                 seat IDREF #REQUIRED>
 
 <!-- Staff -->
 <!ELEMENT staff_members (staff+)>
@@ -98,7 +105,8 @@
 <!ELEMENT invoice_date (#PCDATA)>
 <!ELEMENT discount_percent (#PCDATA)>
 <!ELEMENT total_amount (#PCDATA)>
-<!ELEMENT seat_number (#PCDATA)>
+<!ELEMENT seat_row (#PCDATA)>
+<!ELEMENT seat_no (#PCDATA)>
 <!ELEMENT price (#PCDATA)>
 <!ELEMENT position (#PCDATA)>
 <!ELEMENT salary (#PCDATA)>

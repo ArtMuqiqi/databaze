@@ -131,6 +131,1868 @@
         "capacity": 60
       }
     ],
+    "Seat": [
+      {
+        "seat_id": 1,
+        "hall_id": 1,
+        "seat_row": "A",
+        "seat_no": 1
+      },
+      {
+        "seat_id": 2,
+        "hall_id": 1,
+        "seat_row": "A",
+        "seat_no": 2
+      },
+      {
+        "seat_id": 3,
+        "hall_id": 1,
+        "seat_row": "A",
+        "seat_no": 3
+      },
+      {
+        "seat_id": 4,
+        "hall_id": 1,
+        "seat_row": "A",
+        "seat_no": 4
+      },
+      {
+        "seat_id": 5,
+        "hall_id": 1,
+        "seat_row": "A",
+        "seat_no": 5
+      },
+      {
+        "seat_id": 6,
+        "hall_id": 1,
+        "seat_row": "A",
+        "seat_no": 6
+      },
+      {
+        "seat_id": 7,
+        "hall_id": 1,
+        "seat_row": "A",
+        "seat_no": 7
+      },
+      {
+        "seat_id": 8,
+        "hall_id": 1,
+        "seat_row": "A",
+        "seat_no": 8
+      },
+      {
+        "seat_id": 9,
+        "hall_id": 1,
+        "seat_row": "A",
+        "seat_no": 9
+      },
+      {
+        "seat_id": 10,
+        "hall_id": 1,
+        "seat_row": "A",
+        "seat_no": 10
+      },
+      {
+        "seat_id": 11,
+        "hall_id": 1,
+        "seat_row": "A",
+        "seat_no": 11
+      },
+      {
+        "seat_id": 12,
+        "hall_id": 1,
+        "seat_row": "A",
+        "seat_no": 12
+      },
+      {
+        "seat_id": 13,
+        "hall_id": 1,
+        "seat_row": "B",
+        "seat_no": 1
+      },
+      {
+        "seat_id": 14,
+        "hall_id": 1,
+        "seat_row": "B",
+        "seat_no": 2
+      },
+      {
+        "seat_id": 15,
+        "hall_id": 1,
+        "seat_row": "B",
+        "seat_no": 3
+      },
+      {
+        "seat_id": 16,
+        "hall_id": 1,
+        "seat_row": "B",
+        "seat_no": 4
+      },
+      {
+        "seat_id": 17,
+        "hall_id": 1,
+        "seat_row": "B",
+        "seat_no": 5
+      },
+      {
+        "seat_id": 18,
+        "hall_id": 1,
+        "seat_row": "B",
+        "seat_no": 6
+      },
+      {
+        "seat_id": 19,
+        "hall_id": 1,
+        "seat_row": "B",
+        "seat_no": 7
+      },
+      {
+        "seat_id": 20,
+        "hall_id": 1,
+        "seat_row": "B",
+        "seat_no": 8
+      },
+      {
+        "seat_id": 21,
+        "hall_id": 1,
+        "seat_row": "B",
+        "seat_no": 9
+      },
+      {
+        "seat_id": 22,
+        "hall_id": 1,
+        "seat_row": "B",
+        "seat_no": 10
+      },
+      {
+        "seat_id": 23,
+        "hall_id": 1,
+        "seat_row": "B",
+        "seat_no": 11
+      },
+      {
+        "seat_id": 24,
+        "hall_id": 1,
+        "seat_row": "B",
+        "seat_no": 12
+      },
+      {
+        "seat_id": 25,
+        "hall_id": 1,
+        "seat_row": "C",
+        "seat_no": 1
+      },
+      {
+        "seat_id": 26,
+        "hall_id": 1,
+        "seat_row": "C",
+        "seat_no": 2
+      },
+      {
+        "seat_id": 27,
+        "hall_id": 1,
+        "seat_row": "C",
+        "seat_no": 3
+      },
+      {
+        "seat_id": 28,
+        "hall_id": 1,
+        "seat_row": "C",
+        "seat_no": 4
+      },
+      {
+        "seat_id": 29,
+        "hall_id": 1,
+        "seat_row": "C",
+        "seat_no": 5
+      },
+      {
+        "seat_id": 30,
+        "hall_id": 1,
+        "seat_row": "C",
+        "seat_no": 6
+      },
+      {
+        "seat_id": 31,
+        "hall_id": 1,
+        "seat_row": "C",
+        "seat_no": 7
+      },
+      {
+        "seat_id": 32,
+        "hall_id": 1,
+        "seat_row": "C",
+        "seat_no": 8
+      },
+      {
+        "seat_id": 33,
+        "hall_id": 1,
+        "seat_row": "C",
+        "seat_no": 9
+      },
+      {
+        "seat_id": 34,
+        "hall_id": 1,
+        "seat_row": "C",
+        "seat_no": 10
+      },
+      {
+        "seat_id": 35,
+        "hall_id": 1,
+        "seat_row": "C",
+        "seat_no": 11
+      },
+      {
+        "seat_id": 36,
+        "hall_id": 1,
+        "seat_row": "C",
+        "seat_no": 12
+      },
+      {
+        "seat_id": 37,
+        "hall_id": 1,
+        "seat_row": "D",
+        "seat_no": 1
+      },
+      {
+        "seat_id": 38,
+        "hall_id": 1,
+        "seat_row": "D",
+        "seat_no": 2
+      },
+      {
+        "seat_id": 39,
+        "hall_id": 1,
+        "seat_row": "D",
+        "seat_no": 3
+      },
+      {
+        "seat_id": 40,
+        "hall_id": 1,
+        "seat_row": "D",
+        "seat_no": 4
+      },
+      {
+        "seat_id": 41,
+        "hall_id": 1,
+        "seat_row": "D",
+        "seat_no": 5
+      },
+      {
+        "seat_id": 42,
+        "hall_id": 1,
+        "seat_row": "D",
+        "seat_no": 6
+      },
+      {
+        "seat_id": 43,
+        "hall_id": 1,
+        "seat_row": "D",
+        "seat_no": 7
+      },
+      {
+        "seat_id": 44,
+        "hall_id": 1,
+        "seat_row": "D",
+        "seat_no": 8
+      },
+      {
+        "seat_id": 45,
+        "hall_id": 1,
+        "seat_row": "D",
+        "seat_no": 9
+      },
+      {
+        "seat_id": 46,
+        "hall_id": 1,
+        "seat_row": "D",
+        "seat_no": 10
+      },
+      {
+        "seat_id": 47,
+        "hall_id": 1,
+        "seat_row": "D",
+        "seat_no": 11
+      },
+      {
+        "seat_id": 48,
+        "hall_id": 1,
+        "seat_row": "D",
+        "seat_no": 12
+      },
+      {
+        "seat_id": 49,
+        "hall_id": 1,
+        "seat_row": "E",
+        "seat_no": 1
+      },
+      {
+        "seat_id": 50,
+        "hall_id": 1,
+        "seat_row": "E",
+        "seat_no": 2
+      },
+      {
+        "seat_id": 51,
+        "hall_id": 1,
+        "seat_row": "E",
+        "seat_no": 3
+      },
+      {
+        "seat_id": 52,
+        "hall_id": 1,
+        "seat_row": "E",
+        "seat_no": 4
+      },
+      {
+        "seat_id": 53,
+        "hall_id": 1,
+        "seat_row": "E",
+        "seat_no": 5
+      },
+      {
+        "seat_id": 54,
+        "hall_id": 1,
+        "seat_row": "E",
+        "seat_no": 6
+      },
+      {
+        "seat_id": 55,
+        "hall_id": 1,
+        "seat_row": "E",
+        "seat_no": 7
+      },
+      {
+        "seat_id": 56,
+        "hall_id": 1,
+        "seat_row": "E",
+        "seat_no": 8
+      },
+      {
+        "seat_id": 57,
+        "hall_id": 1,
+        "seat_row": "E",
+        "seat_no": 9
+      },
+      {
+        "seat_id": 58,
+        "hall_id": 1,
+        "seat_row": "E",
+        "seat_no": 10
+      },
+      {
+        "seat_id": 59,
+        "hall_id": 1,
+        "seat_row": "E",
+        "seat_no": 11
+      },
+      {
+        "seat_id": 60,
+        "hall_id": 1,
+        "seat_row": "E",
+        "seat_no": 12
+      },
+      {
+        "seat_id": 61,
+        "hall_id": 1,
+        "seat_row": "F",
+        "seat_no": 1
+      },
+      {
+        "seat_id": 62,
+        "hall_id": 1,
+        "seat_row": "F",
+        "seat_no": 2
+      },
+      {
+        "seat_id": 63,
+        "hall_id": 1,
+        "seat_row": "F",
+        "seat_no": 3
+      },
+      {
+        "seat_id": 64,
+        "hall_id": 1,
+        "seat_row": "F",
+        "seat_no": 4
+      },
+      {
+        "seat_id": 65,
+        "hall_id": 1,
+        "seat_row": "F",
+        "seat_no": 5
+      },
+      {
+        "seat_id": 66,
+        "hall_id": 1,
+        "seat_row": "F",
+        "seat_no": 6
+      },
+      {
+        "seat_id": 67,
+        "hall_id": 1,
+        "seat_row": "F",
+        "seat_no": 7
+      },
+      {
+        "seat_id": 68,
+        "hall_id": 1,
+        "seat_row": "F",
+        "seat_no": 8
+      },
+      {
+        "seat_id": 69,
+        "hall_id": 1,
+        "seat_row": "F",
+        "seat_no": 9
+      },
+      {
+        "seat_id": 70,
+        "hall_id": 1,
+        "seat_row": "F",
+        "seat_no": 10
+      },
+      {
+        "seat_id": 71,
+        "hall_id": 1,
+        "seat_row": "F",
+        "seat_no": 11
+      },
+      {
+        "seat_id": 72,
+        "hall_id": 1,
+        "seat_row": "F",
+        "seat_no": 12
+      },
+      {
+        "seat_id": 73,
+        "hall_id": 1,
+        "seat_row": "G",
+        "seat_no": 1
+      },
+      {
+        "seat_id": 74,
+        "hall_id": 1,
+        "seat_row": "G",
+        "seat_no": 2
+      },
+      {
+        "seat_id": 75,
+        "hall_id": 1,
+        "seat_row": "G",
+        "seat_no": 3
+      },
+      {
+        "seat_id": 76,
+        "hall_id": 1,
+        "seat_row": "G",
+        "seat_no": 4
+      },
+      {
+        "seat_id": 77,
+        "hall_id": 1,
+        "seat_row": "G",
+        "seat_no": 5
+      },
+      {
+        "seat_id": 78,
+        "hall_id": 1,
+        "seat_row": "G",
+        "seat_no": 6
+      },
+      {
+        "seat_id": 79,
+        "hall_id": 1,
+        "seat_row": "G",
+        "seat_no": 7
+      },
+      {
+        "seat_id": 80,
+        "hall_id": 1,
+        "seat_row": "G",
+        "seat_no": 8
+      },
+      {
+        "seat_id": 81,
+        "hall_id": 1,
+        "seat_row": "G",
+        "seat_no": 9
+      },
+      {
+        "seat_id": 82,
+        "hall_id": 1,
+        "seat_row": "G",
+        "seat_no": 10
+      },
+      {
+        "seat_id": 83,
+        "hall_id": 1,
+        "seat_row": "G",
+        "seat_no": 11
+      },
+      {
+        "seat_id": 84,
+        "hall_id": 1,
+        "seat_row": "G",
+        "seat_no": 12
+      },
+      {
+        "seat_id": 85,
+        "hall_id": 1,
+        "seat_row": "H",
+        "seat_no": 1
+      },
+      {
+        "seat_id": 86,
+        "hall_id": 1,
+        "seat_row": "H",
+        "seat_no": 2
+      },
+      {
+        "seat_id": 87,
+        "hall_id": 1,
+        "seat_row": "H",
+        "seat_no": 3
+      },
+      {
+        "seat_id": 88,
+        "hall_id": 1,
+        "seat_row": "H",
+        "seat_no": 4
+      },
+      {
+        "seat_id": 89,
+        "hall_id": 1,
+        "seat_row": "H",
+        "seat_no": 5
+      },
+      {
+        "seat_id": 90,
+        "hall_id": 1,
+        "seat_row": "H",
+        "seat_no": 6
+      },
+      {
+        "seat_id": 91,
+        "hall_id": 1,
+        "seat_row": "H",
+        "seat_no": 7
+      },
+      {
+        "seat_id": 92,
+        "hall_id": 1,
+        "seat_row": "H",
+        "seat_no": 8
+      },
+      {
+        "seat_id": 93,
+        "hall_id": 1,
+        "seat_row": "H",
+        "seat_no": 9
+      },
+      {
+        "seat_id": 94,
+        "hall_id": 1,
+        "seat_row": "H",
+        "seat_no": 10
+      },
+      {
+        "seat_id": 95,
+        "hall_id": 1,
+        "seat_row": "H",
+        "seat_no": 11
+      },
+      {
+        "seat_id": 96,
+        "hall_id": 1,
+        "seat_row": "H",
+        "seat_no": 12
+      },
+      {
+        "seat_id": 97,
+        "hall_id": 1,
+        "seat_row": "I",
+        "seat_no": 1
+      },
+      {
+        "seat_id": 98,
+        "hall_id": 1,
+        "seat_row": "I",
+        "seat_no": 2
+      },
+      {
+        "seat_id": 99,
+        "hall_id": 1,
+        "seat_row": "I",
+        "seat_no": 3
+      },
+      {
+        "seat_id": 100,
+        "hall_id": 1,
+        "seat_row": "I",
+        "seat_no": 4
+      },
+      {
+        "seat_id": 101,
+        "hall_id": 1,
+        "seat_row": "I",
+        "seat_no": 5
+      },
+      {
+        "seat_id": 102,
+        "hall_id": 1,
+        "seat_row": "I",
+        "seat_no": 6
+      },
+      {
+        "seat_id": 103,
+        "hall_id": 1,
+        "seat_row": "I",
+        "seat_no": 7
+      },
+      {
+        "seat_id": 104,
+        "hall_id": 1,
+        "seat_row": "I",
+        "seat_no": 8
+      },
+      {
+        "seat_id": 105,
+        "hall_id": 1,
+        "seat_row": "I",
+        "seat_no": 9
+      },
+      {
+        "seat_id": 106,
+        "hall_id": 1,
+        "seat_row": "I",
+        "seat_no": 10
+      },
+      {
+        "seat_id": 107,
+        "hall_id": 1,
+        "seat_row": "I",
+        "seat_no": 11
+      },
+      {
+        "seat_id": 108,
+        "hall_id": 1,
+        "seat_row": "I",
+        "seat_no": 12
+      },
+      {
+        "seat_id": 109,
+        "hall_id": 1,
+        "seat_row": "J",
+        "seat_no": 1
+      },
+      {
+        "seat_id": 110,
+        "hall_id": 1,
+        "seat_row": "J",
+        "seat_no": 2
+      },
+      {
+        "seat_id": 111,
+        "hall_id": 1,
+        "seat_row": "J",
+        "seat_no": 3
+      },
+      {
+        "seat_id": 112,
+        "hall_id": 1,
+        "seat_row": "J",
+        "seat_no": 4
+      },
+      {
+        "seat_id": 113,
+        "hall_id": 1,
+        "seat_row": "J",
+        "seat_no": 5
+      },
+      {
+        "seat_id": 114,
+        "hall_id": 1,
+        "seat_row": "J",
+        "seat_no": 6
+      },
+      {
+        "seat_id": 115,
+        "hall_id": 1,
+        "seat_row": "J",
+        "seat_no": 7
+      },
+      {
+        "seat_id": 116,
+        "hall_id": 1,
+        "seat_row": "J",
+        "seat_no": 8
+      },
+      {
+        "seat_id": 117,
+        "hall_id": 1,
+        "seat_row": "J",
+        "seat_no": 9
+      },
+      {
+        "seat_id": 118,
+        "hall_id": 1,
+        "seat_row": "J",
+        "seat_no": 10
+      },
+      {
+        "seat_id": 119,
+        "hall_id": 1,
+        "seat_row": "J",
+        "seat_no": 11
+      },
+      {
+        "seat_id": 120,
+        "hall_id": 1,
+        "seat_row": "J",
+        "seat_no": 12
+      },
+      {
+        "seat_id": 121,
+        "hall_id": 2,
+        "seat_row": "A",
+        "seat_no": 1
+      },
+      {
+        "seat_id": 122,
+        "hall_id": 2,
+        "seat_row": "A",
+        "seat_no": 2
+      },
+      {
+        "seat_id": 123,
+        "hall_id": 2,
+        "seat_row": "A",
+        "seat_no": 3
+      },
+      {
+        "seat_id": 124,
+        "hall_id": 2,
+        "seat_row": "A",
+        "seat_no": 4
+      },
+      {
+        "seat_id": 125,
+        "hall_id": 2,
+        "seat_row": "A",
+        "seat_no": 5
+      },
+      {
+        "seat_id": 126,
+        "hall_id": 2,
+        "seat_row": "A",
+        "seat_no": 6
+      },
+      {
+        "seat_id": 127,
+        "hall_id": 2,
+        "seat_row": "A",
+        "seat_no": 7
+      },
+      {
+        "seat_id": 128,
+        "hall_id": 2,
+        "seat_row": "A",
+        "seat_no": 8
+      },
+      {
+        "seat_id": 129,
+        "hall_id": 2,
+        "seat_row": "A",
+        "seat_no": 9
+      },
+      {
+        "seat_id": 130,
+        "hall_id": 2,
+        "seat_row": "A",
+        "seat_no": 10
+      },
+      {
+        "seat_id": 131,
+        "hall_id": 2,
+        "seat_row": "B",
+        "seat_no": 1
+      },
+      {
+        "seat_id": 132,
+        "hall_id": 2,
+        "seat_row": "B",
+        "seat_no": 2
+      },
+      {
+        "seat_id": 133,
+        "hall_id": 2,
+        "seat_row": "B",
+        "seat_no": 3
+      },
+      {
+        "seat_id": 134,
+        "hall_id": 2,
+        "seat_row": "B",
+        "seat_no": 4
+      },
+      {
+        "seat_id": 135,
+        "hall_id": 2,
+        "seat_row": "B",
+        "seat_no": 5
+      },
+      {
+        "seat_id": 136,
+        "hall_id": 2,
+        "seat_row": "B",
+        "seat_no": 6
+      },
+      {
+        "seat_id": 137,
+        "hall_id": 2,
+        "seat_row": "B",
+        "seat_no": 7
+      },
+      {
+        "seat_id": 138,
+        "hall_id": 2,
+        "seat_row": "B",
+        "seat_no": 8
+      },
+      {
+        "seat_id": 139,
+        "hall_id": 2,
+        "seat_row": "B",
+        "seat_no": 9
+      },
+      {
+        "seat_id": 140,
+        "hall_id": 2,
+        "seat_row": "B",
+        "seat_no": 10
+      },
+      {
+        "seat_id": 141,
+        "hall_id": 2,
+        "seat_row": "C",
+        "seat_no": 1
+      },
+      {
+        "seat_id": 142,
+        "hall_id": 2,
+        "seat_row": "C",
+        "seat_no": 2
+      },
+      {
+        "seat_id": 143,
+        "hall_id": 2,
+        "seat_row": "C",
+        "seat_no": 3
+      },
+      {
+        "seat_id": 144,
+        "hall_id": 2,
+        "seat_row": "C",
+        "seat_no": 4
+      },
+      {
+        "seat_id": 145,
+        "hall_id": 2,
+        "seat_row": "C",
+        "seat_no": 5
+      },
+      {
+        "seat_id": 146,
+        "hall_id": 2,
+        "seat_row": "C",
+        "seat_no": 6
+      },
+      {
+        "seat_id": 147,
+        "hall_id": 2,
+        "seat_row": "C",
+        "seat_no": 7
+      },
+      {
+        "seat_id": 148,
+        "hall_id": 2,
+        "seat_row": "C",
+        "seat_no": 8
+      },
+      {
+        "seat_id": 149,
+        "hall_id": 2,
+        "seat_row": "C",
+        "seat_no": 9
+      },
+      {
+        "seat_id": 150,
+        "hall_id": 2,
+        "seat_row": "C",
+        "seat_no": 10
+      },
+      {
+        "seat_id": 151,
+        "hall_id": 2,
+        "seat_row": "D",
+        "seat_no": 1
+      },
+      {
+        "seat_id": 152,
+        "hall_id": 2,
+        "seat_row": "D",
+        "seat_no": 2
+      },
+      {
+        "seat_id": 153,
+        "hall_id": 2,
+        "seat_row": "D",
+        "seat_no": 3
+      },
+      {
+        "seat_id": 154,
+        "hall_id": 2,
+        "seat_row": "D",
+        "seat_no": 4
+      },
+      {
+        "seat_id": 155,
+        "hall_id": 2,
+        "seat_row": "D",
+        "seat_no": 5
+      },
+      {
+        "seat_id": 156,
+        "hall_id": 2,
+        "seat_row": "D",
+        "seat_no": 6
+      },
+      {
+        "seat_id": 157,
+        "hall_id": 2,
+        "seat_row": "D",
+        "seat_no": 7
+      },
+      {
+        "seat_id": 158,
+        "hall_id": 2,
+        "seat_row": "D",
+        "seat_no": 8
+      },
+      {
+        "seat_id": 159,
+        "hall_id": 2,
+        "seat_row": "D",
+        "seat_no": 9
+      },
+      {
+        "seat_id": 160,
+        "hall_id": 2,
+        "seat_row": "D",
+        "seat_no": 10
+      },
+      {
+        "seat_id": 161,
+        "hall_id": 2,
+        "seat_row": "E",
+        "seat_no": 1
+      },
+      {
+        "seat_id": 162,
+        "hall_id": 2,
+        "seat_row": "E",
+        "seat_no": 2
+      },
+      {
+        "seat_id": 163,
+        "hall_id": 2,
+        "seat_row": "E",
+        "seat_no": 3
+      },
+      {
+        "seat_id": 164,
+        "hall_id": 2,
+        "seat_row": "E",
+        "seat_no": 4
+      },
+      {
+        "seat_id": 165,
+        "hall_id": 2,
+        "seat_row": "E",
+        "seat_no": 5
+      },
+      {
+        "seat_id": 166,
+        "hall_id": 2,
+        "seat_row": "E",
+        "seat_no": 6
+      },
+      {
+        "seat_id": 167,
+        "hall_id": 2,
+        "seat_row": "E",
+        "seat_no": 7
+      },
+      {
+        "seat_id": 168,
+        "hall_id": 2,
+        "seat_row": "E",
+        "seat_no": 8
+      },
+      {
+        "seat_id": 169,
+        "hall_id": 2,
+        "seat_row": "E",
+        "seat_no": 9
+      },
+      {
+        "seat_id": 170,
+        "hall_id": 2,
+        "seat_row": "E",
+        "seat_no": 10
+      },
+      {
+        "seat_id": 171,
+        "hall_id": 2,
+        "seat_row": "F",
+        "seat_no": 1
+      },
+      {
+        "seat_id": 172,
+        "hall_id": 2,
+        "seat_row": "F",
+        "seat_no": 2
+      },
+      {
+        "seat_id": 173,
+        "hall_id": 2,
+        "seat_row": "F",
+        "seat_no": 3
+      },
+      {
+        "seat_id": 174,
+        "hall_id": 2,
+        "seat_row": "F",
+        "seat_no": 4
+      },
+      {
+        "seat_id": 175,
+        "hall_id": 2,
+        "seat_row": "F",
+        "seat_no": 5
+      },
+      {
+        "seat_id": 176,
+        "hall_id": 2,
+        "seat_row": "F",
+        "seat_no": 6
+      },
+      {
+        "seat_id": 177,
+        "hall_id": 2,
+        "seat_row": "F",
+        "seat_no": 7
+      },
+      {
+        "seat_id": 178,
+        "hall_id": 2,
+        "seat_row": "F",
+        "seat_no": 8
+      },
+      {
+        "seat_id": 179,
+        "hall_id": 2,
+        "seat_row": "F",
+        "seat_no": 9
+      },
+      {
+        "seat_id": 180,
+        "hall_id": 2,
+        "seat_row": "F",
+        "seat_no": 10
+      },
+      {
+        "seat_id": 181,
+        "hall_id": 2,
+        "seat_row": "G",
+        "seat_no": 1
+      },
+      {
+        "seat_id": 182,
+        "hall_id": 2,
+        "seat_row": "G",
+        "seat_no": 2
+      },
+      {
+        "seat_id": 183,
+        "hall_id": 2,
+        "seat_row": "G",
+        "seat_no": 3
+      },
+      {
+        "seat_id": 184,
+        "hall_id": 2,
+        "seat_row": "G",
+        "seat_no": 4
+      },
+      {
+        "seat_id": 185,
+        "hall_id": 2,
+        "seat_row": "G",
+        "seat_no": 5
+      },
+      {
+        "seat_id": 186,
+        "hall_id": 2,
+        "seat_row": "G",
+        "seat_no": 6
+      },
+      {
+        "seat_id": 187,
+        "hall_id": 2,
+        "seat_row": "G",
+        "seat_no": 7
+      },
+      {
+        "seat_id": 188,
+        "hall_id": 2,
+        "seat_row": "G",
+        "seat_no": 8
+      },
+      {
+        "seat_id": 189,
+        "hall_id": 2,
+        "seat_row": "G",
+        "seat_no": 9
+      },
+      {
+        "seat_id": 190,
+        "hall_id": 2,
+        "seat_row": "G",
+        "seat_no": 10
+      },
+      {
+        "seat_id": 191,
+        "hall_id": 2,
+        "seat_row": "H",
+        "seat_no": 1
+      },
+      {
+        "seat_id": 192,
+        "hall_id": 2,
+        "seat_row": "H",
+        "seat_no": 2
+      },
+      {
+        "seat_id": 193,
+        "hall_id": 2,
+        "seat_row": "H",
+        "seat_no": 3
+      },
+      {
+        "seat_id": 194,
+        "hall_id": 2,
+        "seat_row": "H",
+        "seat_no": 4
+      },
+      {
+        "seat_id": 195,
+        "hall_id": 2,
+        "seat_row": "H",
+        "seat_no": 5
+      },
+      {
+        "seat_id": 196,
+        "hall_id": 2,
+        "seat_row": "H",
+        "seat_no": 6
+      },
+      {
+        "seat_id": 197,
+        "hall_id": 2,
+        "seat_row": "H",
+        "seat_no": 7
+      },
+      {
+        "seat_id": 198,
+        "hall_id": 2,
+        "seat_row": "H",
+        "seat_no": 8
+      },
+      {
+        "seat_id": 199,
+        "hall_id": 2,
+        "seat_row": "H",
+        "seat_no": 9
+      },
+      {
+        "seat_id": 200,
+        "hall_id": 2,
+        "seat_row": "H",
+        "seat_no": 10
+      },
+      {
+        "seat_id": 201,
+        "hall_id": 2,
+        "seat_row": "I",
+        "seat_no": 1
+      },
+      {
+        "seat_id": 202,
+        "hall_id": 2,
+        "seat_row": "I",
+        "seat_no": 2
+      },
+      {
+        "seat_id": 203,
+        "hall_id": 2,
+        "seat_row": "I",
+        "seat_no": 3
+      },
+      {
+        "seat_id": 204,
+        "hall_id": 2,
+        "seat_row": "I",
+        "seat_no": 4
+      },
+      {
+        "seat_id": 205,
+        "hall_id": 2,
+        "seat_row": "I",
+        "seat_no": 5
+      },
+      {
+        "seat_id": 206,
+        "hall_id": 2,
+        "seat_row": "I",
+        "seat_no": 6
+      },
+      {
+        "seat_id": 207,
+        "hall_id": 2,
+        "seat_row": "I",
+        "seat_no": 7
+      },
+      {
+        "seat_id": 208,
+        "hall_id": 2,
+        "seat_row": "I",
+        "seat_no": 8
+      },
+      {
+        "seat_id": 209,
+        "hall_id": 2,
+        "seat_row": "I",
+        "seat_no": 9
+      },
+      {
+        "seat_id": 210,
+        "hall_id": 2,
+        "seat_row": "I",
+        "seat_no": 10
+      },
+      {
+        "seat_id": 211,
+        "hall_id": 3,
+        "seat_row": "A",
+        "seat_no": 1
+      },
+      {
+        "seat_id": 212,
+        "hall_id": 3,
+        "seat_row": "A",
+        "seat_no": 2
+      },
+      {
+        "seat_id": 213,
+        "hall_id": 3,
+        "seat_row": "A",
+        "seat_no": 3
+      },
+      {
+        "seat_id": 214,
+        "hall_id": 3,
+        "seat_row": "A",
+        "seat_no": 4
+      },
+      {
+        "seat_id": 215,
+        "hall_id": 3,
+        "seat_row": "A",
+        "seat_no": 5
+      },
+      {
+        "seat_id": 216,
+        "hall_id": 3,
+        "seat_row": "A",
+        "seat_no": 6
+      },
+      {
+        "seat_id": 217,
+        "hall_id": 3,
+        "seat_row": "A",
+        "seat_no": 7
+      },
+      {
+        "seat_id": 218,
+        "hall_id": 3,
+        "seat_row": "A",
+        "seat_no": 8
+      },
+      {
+        "seat_id": 219,
+        "hall_id": 3,
+        "seat_row": "B",
+        "seat_no": 1
+      },
+      {
+        "seat_id": 220,
+        "hall_id": 3,
+        "seat_row": "B",
+        "seat_no": 2
+      },
+      {
+        "seat_id": 221,
+        "hall_id": 3,
+        "seat_row": "B",
+        "seat_no": 3
+      },
+      {
+        "seat_id": 222,
+        "hall_id": 3,
+        "seat_row": "B",
+        "seat_no": 4
+      },
+      {
+        "seat_id": 223,
+        "hall_id": 3,
+        "seat_row": "B",
+        "seat_no": 5
+      },
+      {
+        "seat_id": 224,
+        "hall_id": 3,
+        "seat_row": "B",
+        "seat_no": 6
+      },
+      {
+        "seat_id": 225,
+        "hall_id": 3,
+        "seat_row": "B",
+        "seat_no": 7
+      },
+      {
+        "seat_id": 226,
+        "hall_id": 3,
+        "seat_row": "B",
+        "seat_no": 8
+      },
+      {
+        "seat_id": 227,
+        "hall_id": 3,
+        "seat_row": "C",
+        "seat_no": 1
+      },
+      {
+        "seat_id": 228,
+        "hall_id": 3,
+        "seat_row": "C",
+        "seat_no": 2
+      },
+      {
+        "seat_id": 229,
+        "hall_id": 3,
+        "seat_row": "C",
+        "seat_no": 3
+      },
+      {
+        "seat_id": 230,
+        "hall_id": 3,
+        "seat_row": "C",
+        "seat_no": 4
+      },
+      {
+        "seat_id": 231,
+        "hall_id": 3,
+        "seat_row": "C",
+        "seat_no": 5
+      },
+      {
+        "seat_id": 232,
+        "hall_id": 3,
+        "seat_row": "C",
+        "seat_no": 6
+      },
+      {
+        "seat_id": 233,
+        "hall_id": 3,
+        "seat_row": "C",
+        "seat_no": 7
+      },
+      {
+        "seat_id": 234,
+        "hall_id": 3,
+        "seat_row": "C",
+        "seat_no": 8
+      },
+      {
+        "seat_id": 235,
+        "hall_id": 3,
+        "seat_row": "D",
+        "seat_no": 1
+      },
+      {
+        "seat_id": 236,
+        "hall_id": 3,
+        "seat_row": "D",
+        "seat_no": 2
+      },
+      {
+        "seat_id": 237,
+        "hall_id": 3,
+        "seat_row": "D",
+        "seat_no": 3
+      },
+      {
+        "seat_id": 238,
+        "hall_id": 3,
+        "seat_row": "D",
+        "seat_no": 4
+      },
+      {
+        "seat_id": 239,
+        "hall_id": 3,
+        "seat_row": "D",
+        "seat_no": 5
+      },
+      {
+        "seat_id": 240,
+        "hall_id": 3,
+        "seat_row": "D",
+        "seat_no": 6
+      },
+      {
+        "seat_id": 241,
+        "hall_id": 3,
+        "seat_row": "D",
+        "seat_no": 7
+      },
+      {
+        "seat_id": 242,
+        "hall_id": 3,
+        "seat_row": "D",
+        "seat_no": 8
+      },
+      {
+        "seat_id": 243,
+        "hall_id": 3,
+        "seat_row": "E",
+        "seat_no": 1
+      },
+      {
+        "seat_id": 244,
+        "hall_id": 3,
+        "seat_row": "E",
+        "seat_no": 2
+      },
+      {
+        "seat_id": 245,
+        "hall_id": 3,
+        "seat_row": "E",
+        "seat_no": 3
+      },
+      {
+        "seat_id": 246,
+        "hall_id": 3,
+        "seat_row": "E",
+        "seat_no": 4
+      },
+      {
+        "seat_id": 247,
+        "hall_id": 3,
+        "seat_row": "E",
+        "seat_no": 5
+      },
+      {
+        "seat_id": 248,
+        "hall_id": 3,
+        "seat_row": "E",
+        "seat_no": 6
+      },
+      {
+        "seat_id": 249,
+        "hall_id": 3,
+        "seat_row": "E",
+        "seat_no": 7
+      },
+      {
+        "seat_id": 250,
+        "hall_id": 3,
+        "seat_row": "E",
+        "seat_no": 8
+      },
+      {
+        "seat_id": 251,
+        "hall_id": 4,
+        "seat_row": "A",
+        "seat_no": 1
+      },
+      {
+        "seat_id": 252,
+        "hall_id": 4,
+        "seat_row": "A",
+        "seat_no": 2
+      },
+      {
+        "seat_id": 253,
+        "hall_id": 4,
+        "seat_row": "A",
+        "seat_no": 3
+      },
+      {
+        "seat_id": 254,
+        "hall_id": 4,
+        "seat_row": "A",
+        "seat_no": 4
+      },
+      {
+        "seat_id": 255,
+        "hall_id": 4,
+        "seat_row": "A",
+        "seat_no": 5
+      },
+      {
+        "seat_id": 256,
+        "hall_id": 4,
+        "seat_row": "A",
+        "seat_no": 6
+      },
+      {
+        "seat_id": 257,
+        "hall_id": 4,
+        "seat_row": "A",
+        "seat_no": 7
+      },
+      {
+        "seat_id": 258,
+        "hall_id": 4,
+        "seat_row": "A",
+        "seat_no": 8
+      },
+      {
+        "seat_id": 259,
+        "hall_id": 4,
+        "seat_row": "A",
+        "seat_no": 9
+      },
+      {
+        "seat_id": 260,
+        "hall_id": 4,
+        "seat_row": "A",
+        "seat_no": 10
+      },
+      {
+        "seat_id": 261,
+        "hall_id": 4,
+        "seat_row": "B",
+        "seat_no": 1
+      },
+      {
+        "seat_id": 262,
+        "hall_id": 4,
+        "seat_row": "B",
+        "seat_no": 2
+      },
+      {
+        "seat_id": 263,
+        "hall_id": 4,
+        "seat_row": "B",
+        "seat_no": 3
+      },
+      {
+        "seat_id": 264,
+        "hall_id": 4,
+        "seat_row": "B",
+        "seat_no": 4
+      },
+      {
+        "seat_id": 265,
+        "hall_id": 4,
+        "seat_row": "B",
+        "seat_no": 5
+      },
+      {
+        "seat_id": 266,
+        "hall_id": 4,
+        "seat_row": "B",
+        "seat_no": 6
+      },
+      {
+        "seat_id": 267,
+        "hall_id": 4,
+        "seat_row": "B",
+        "seat_no": 7
+      },
+      {
+        "seat_id": 268,
+        "hall_id": 4,
+        "seat_row": "B",
+        "seat_no": 8
+      },
+      {
+        "seat_id": 269,
+        "hall_id": 4,
+        "seat_row": "B",
+        "seat_no": 9
+      },
+      {
+        "seat_id": 270,
+        "hall_id": 4,
+        "seat_row": "B",
+        "seat_no": 10
+      },
+      {
+        "seat_id": 271,
+        "hall_id": 4,
+        "seat_row": "C",
+        "seat_no": 1
+      },
+      {
+        "seat_id": 272,
+        "hall_id": 4,
+        "seat_row": "C",
+        "seat_no": 2
+      },
+      {
+        "seat_id": 273,
+        "hall_id": 4,
+        "seat_row": "C",
+        "seat_no": 3
+      },
+      {
+        "seat_id": 274,
+        "hall_id": 4,
+        "seat_row": "C",
+        "seat_no": 4
+      },
+      {
+        "seat_id": 275,
+        "hall_id": 4,
+        "seat_row": "C",
+        "seat_no": 5
+      },
+      {
+        "seat_id": 276,
+        "hall_id": 4,
+        "seat_row": "C",
+        "seat_no": 6
+      },
+      {
+        "seat_id": 277,
+        "hall_id": 4,
+        "seat_row": "C",
+        "seat_no": 7
+      },
+      {
+        "seat_id": 278,
+        "hall_id": 4,
+        "seat_row": "C",
+        "seat_no": 8
+      },
+      {
+        "seat_id": 279,
+        "hall_id": 4,
+        "seat_row": "C",
+        "seat_no": 9
+      },
+      {
+        "seat_id": 280,
+        "hall_id": 4,
+        "seat_row": "C",
+        "seat_no": 10
+      },
+      {
+        "seat_id": 281,
+        "hall_id": 4,
+        "seat_row": "D",
+        "seat_no": 1
+      },
+      {
+        "seat_id": 282,
+        "hall_id": 4,
+        "seat_row": "D",
+        "seat_no": 2
+      },
+      {
+        "seat_id": 283,
+        "hall_id": 4,
+        "seat_row": "D",
+        "seat_no": 3
+      },
+      {
+        "seat_id": 284,
+        "hall_id": 4,
+        "seat_row": "D",
+        "seat_no": 4
+      },
+      {
+        "seat_id": 285,
+        "hall_id": 4,
+        "seat_row": "D",
+        "seat_no": 5
+      },
+      {
+        "seat_id": 286,
+        "hall_id": 4,
+        "seat_row": "D",
+        "seat_no": 6
+      },
+      {
+        "seat_id": 287,
+        "hall_id": 4,
+        "seat_row": "D",
+        "seat_no": 7
+      },
+      {
+        "seat_id": 288,
+        "hall_id": 4,
+        "seat_row": "D",
+        "seat_no": 8
+      },
+      {
+        "seat_id": 289,
+        "hall_id": 4,
+        "seat_row": "D",
+        "seat_no": 9
+      },
+      {
+        "seat_id": 290,
+        "hall_id": 4,
+        "seat_row": "D",
+        "seat_no": 10
+      },
+      {
+        "seat_id": 291,
+        "hall_id": 4,
+        "seat_row": "E",
+        "seat_no": 1
+      },
+      {
+        "seat_id": 292,
+        "hall_id": 4,
+        "seat_row": "E",
+        "seat_no": 2
+      },
+      {
+        "seat_id": 293,
+        "hall_id": 4,
+        "seat_row": "E",
+        "seat_no": 3
+      },
+      {
+        "seat_id": 294,
+        "hall_id": 4,
+        "seat_row": "E",
+        "seat_no": 4
+      },
+      {
+        "seat_id": 295,
+        "hall_id": 4,
+        "seat_row": "E",
+        "seat_no": 5
+      },
+      {
+        "seat_id": 296,
+        "hall_id": 4,
+        "seat_row": "E",
+        "seat_no": 6
+      },
+      {
+        "seat_id": 297,
+        "hall_id": 4,
+        "seat_row": "E",
+        "seat_no": 7
+      },
+      {
+        "seat_id": 298,
+        "hall_id": 4,
+        "seat_row": "E",
+        "seat_no": 8
+      },
+      {
+        "seat_id": 299,
+        "hall_id": 4,
+        "seat_row": "E",
+        "seat_no": 9
+      },
+      {
+        "seat_id": 300,
+        "hall_id": 4,
+        "seat_row": "E",
+        "seat_no": 10
+      },
+      {
+        "seat_id": 301,
+        "hall_id": 4,
+        "seat_row": "F",
+        "seat_no": 1
+      },
+      {
+        "seat_id": 302,
+        "hall_id": 4,
+        "seat_row": "F",
+        "seat_no": 2
+      },
+      {
+        "seat_id": 303,
+        "hall_id": 4,
+        "seat_row": "F",
+        "seat_no": 3
+      },
+      {
+        "seat_id": 304,
+        "hall_id": 4,
+        "seat_row": "F",
+        "seat_no": 4
+      },
+      {
+        "seat_id": 305,
+        "hall_id": 4,
+        "seat_row": "F",
+        "seat_no": 5
+      },
+      {
+        "seat_id": 306,
+        "hall_id": 4,
+        "seat_row": "F",
+        "seat_no": 6
+      },
+      {
+        "seat_id": 307,
+        "hall_id": 4,
+        "seat_row": "F",
+        "seat_no": 7
+      },
+      {
+        "seat_id": 308,
+        "hall_id": 4,
+        "seat_row": "F",
+        "seat_no": 8
+      },
+      {
+        "seat_id": 309,
+        "hall_id": 4,
+        "seat_row": "F",
+        "seat_no": 9
+      },
+      {
+        "seat_id": 310,
+        "hall_id": 4,
+        "seat_row": "F",
+        "seat_no": 10
+      }
+    ],
     "Screening": [
       {
         "screening_id": 1,
@@ -375,81 +2237,71 @@
       {
         "ticket_id": 1,
         "screening_id": 1,
-        "customer_id": 1,
         "invoice_id": 1,
-        "seat_number": "A5",
+        "seat_id": 5,
         "price": 8.0
       },
       {
         "ticket_id": 2,
         "screening_id": 1,
-        "customer_id": 1,
         "invoice_id": 1,
-        "seat_number": "A6",
+        "seat_id": 6,
         "price": 8.0
       },
       {
         "ticket_id": 3,
         "screening_id": 2,
-        "customer_id": 2,
         "invoice_id": 2,
-        "seat_number": "B1",
+        "seat_id": 13,
         "price": 9.0
       },
       {
         "ticket_id": 4,
         "screening_id": 2,
-        "customer_id": 2,
         "invoice_id": 2,
-        "seat_number": "B2",
+        "seat_id": 14,
         "price": 9.0
       },
       {
         "ticket_id": 5,
         "screening_id": 2,
-        "customer_id": 2,
         "invoice_id": 2,
-        "seat_number": "B3",
+        "seat_id": 15,
         "price": 9.0
       },
       {
         "ticket_id": 6,
         "screening_id": 2,
-        "customer_id": 2,
         "invoice_id": 2,
-        "seat_number": "B4",
+        "seat_id": 16,
         "price": 9.0
       },
       {
         "ticket_id": 7,
         "screening_id": 4,
-        "customer_id": 3,
         "invoice_id": 3,
-        "seat_number": "C3",
+        "seat_id": 143,
         "price": 9.0
       },
       {
         "ticket_id": 8,
         "screening_id": 5,
-        "customer_id": 4,
         "invoice_id": 4,
-        "seat_number": "D7",
+        "seat_id": 241,
         "price": 10.0
       },
       {
         "ticket_id": 9,
         "screening_id": 7,
-        "customer_id": 5,
         "invoice_id": 5,
-        "seat_number": "E2",
+        "seat_id": 292,
         "price": 9.5
       },
       {
         "ticket_id": 10,
         "screening_id": 3,
-        "customer_id": 6,
         "invoice_id": 6,
-        "seat_number": "F1",
+        "seat_id": 171,
         "price": 6.0
       }
     ],

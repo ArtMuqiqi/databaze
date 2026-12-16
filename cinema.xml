@@ -33,6 +33,16 @@
       <capacity>90</capacity>
     </hall>
   </halls>
+  <seats>
+    <seat id="se5" hall="h1">
+      <seat_row>A</seat_row>
+      <seat_no>5</seat_no>
+    </seat>
+    <seat id="se6" hall="h1">
+      <seat_row>A</seat_row>
+      <seat_no>6</seat_no>
+    </seat>
+  </seats>
   <screenings>
     <screening id="sc1" hall="h1" movie="m1">
       <screening_date>2026-11-25</screening_date>
@@ -74,12 +84,10 @@
     </invoice>
   </invoices>
   <tickets>
-    <ticket id="t1" screening="sc1" customer="c1" invoice="inv1">
-      <seat_number>A5</seat_number>
+    <ticket id="t1" screening="sc1" invoice="inv1" seat="se5">
       <price>8.00</price>
     </ticket>
-    <ticket id="t2" screening="sc1" customer="c1" invoice="inv1">
-      <seat_number>A6</seat_number>
+    <ticket id="t2" screening="sc1" invoice="inv1" seat="se6">
       <price>8.00</price>
     </ticket>
   </tickets>

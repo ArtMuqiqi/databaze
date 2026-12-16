@@ -36,6 +36,18 @@ CREATE TABLE Hall (
     UNIQUE (name)
 );
 
+-- ulëset e çdo salle (1-m: nje Hall ka shume Seat)
+-- UNIQUE (hall_id, seat_row, seat_no): e njejta ulese nuk mund te jete dy here ne nje salle
+CREATE TABLE Seat (
+    seat_id       INT          NOT NULL AUTO_INCREMENT,
+    hall_id       INT          NOT NULL,
+    seat_row      CHAR(1)      NOT NULL,
+    seat_no       INT          NOT NULL CHECK (seat_no > 0),
+    PRIMARY KEY (seat_id),
+    UNIQUE (hall_id, seat_row, seat_no),
+    FOREIGN KEY (hall_id) REFERENCES Hall (hall_id)
+);
+
 -- event_type: NULL = shfaqje e zakonshme; 'Premiere' / 'Exclusive' = ngjarje speciale
 -- ticket_price: cmimi varet nga ora (matine, mbremje, nate vone)
 CREATE TABLE Screening (
@@ -45,7 +57,7 @@ CREATE TABLE Screening (
     screening_date  DATE          NOT NULL,
     start_time      TIME          NOT NULL,
     ticket_price    DECIMAL(6,2)  NOT NULL CHECK (ticket_price >= 0),
-    event_type      VARCHAR(30)   NULL,
+    event_type      VARCHAR(30)   NULL CHECK (event_type IN ('Premiere', 'Exclusive')),
     PRIMARY KEY (screening_id),
     UNIQUE (hall_id, screening_date, start_time),
     FOREIGN KEY (hall_id)  REFERENCES Hall (hall_id),
@@ -56,7 +68,7 @@ CREATE TABLE Customer (
     customer_id   INT          NOT NULL AUTO_INCREMENT,
     name          VARCHAR(80)  NOT NULL,
     phone         VARCHAR(20)  NOT NULL,
-    email         VARCHAR(100) NOT NULL,
+    email         VARCHAR(100) NOT NULL CHECK (email LIKE '%_@_%._%'),
     PRIMARY KEY (customer_id),
     UNIQUE (email)
 );
@@ -74,25 +86,26 @@ CREATE TABLE Invoice (
     invoice_id        INT           NOT NULL AUTO_INCREMENT,
     customer_id       INT           NOT NULL,
     invoice_date      DATETIME      NOT NULL,
-    discount_percent  DECIMAL(5,2)  NOT NULL DEFAULT 0,
-    total_amount      DECIMAL(8,2)  NOT NULL,
+    discount_percent  DECIMAL(5,2)  NOT NULL DEFAULT 0 CHECK (discount_percent BETWEEN 0 AND 100),
+    total_amount      DECIMAL(8,2)  NOT NULL CHECK (total_amount >= 0),
     PRIMARY KEY (invoice_id),
     FOREIGN KEY (customer_id) REFERENCES Customer (customer_id)
 );
 
--- UNIQUE (screening_id, seat_number) ndalon rezervimin e dyfishte te te njejtit ulese
+-- UNIQUE (screening_id, seat_id) ndalon rezervimin e dyfishte te te njejtes ulese (kerkesa #22)
+-- Klienti i biletes merret permes fatures (Ticket.invoice_id -> Invoice.customer_id).
+-- customer_id nuk ruhet ketu, sepse varet tranzitivisht nga invoice_id (shih Normalizimi.docx).
 CREATE TABLE Ticket (
     ticket_id     INT           NOT NULL AUTO_INCREMENT,
     screening_id  INT           NOT NULL,
-    customer_id   INT           NOT NULL,
     invoice_id    INT           NOT NULL,
-    seat_number   VARCHAR(5)    NOT NULL,
-    price         DECIMAL(6,2)  NOT NULL,
+    seat_id       INT           NOT NULL,
+    price         DECIMAL(6,2)  NOT NULL CHECK (price >= 0),
     PRIMARY KEY (ticket_id),
-    UNIQUE (screening_id, seat_number),
+    UNIQUE (screening_id, seat_id),
     FOREIGN KEY (screening_id) REFERENCES Screening (screening_id),
-    FOREIGN KEY (customer_id)  REFERENCES Customer (customer_id),
-    FOREIGN KEY (invoice_id)   REFERENCES Invoice (invoice_id)
+    FOREIGN KEY (invoice_id)   REFERENCES Invoice (invoice_id),
+    FOREIGN KEY (seat_id)      REFERENCES Seat (seat_id)
 );
 
 CREATE TABLE Staff (
@@ -132,6 +145,7 @@ CREATE TABLE Equipment (
     last_maintenance  DATE         NOT NULL,
     next_maintenance  DATE         NOT NULL,
     PRIMARY KEY (equipment_id),
+    CHECK (next_maintenance > last_maintenance),
     FOREIGN KEY (hall_id) REFERENCES Hall (hall_id)
 );
 
@@ -140,10 +154,39 @@ CREATE TABLE EquipmentIssue (
     equipment_id   INT           NOT NULL,
     reported_date  DATE          NOT NULL,
     description    VARCHAR(255)  NOT NULL,
-    status         VARCHAR(15)   NOT NULL DEFAULT 'Open',
+    status         VARCHAR(15)   NOT NULL DEFAULT 'Open' CHECK (status IN ('Open', 'Resolved')),
     PRIMARY KEY (issue_id),
     FOREIGN KEY (equipment_id) REFERENCES Equipment (equipment_id)
 );
+
+-- ---------------------------------------------------------------------
+-- Rregull integriteti qe nuk shprehet me FOREIGN KEY:
+-- ulesja e biletes duhet t'i perkase salles ku mbahet shfaqja.
+-- (pa kete, mund te shitej ulesja e Salles VIP per nje shfaqje ne Sallen 1)
+-- ---------------------------------------------------------------------
+DELIMITER //
+
+CREATE TRIGGER trg_ticket_seat_insert
+BEFORE INSERT ON Ticket
+FOR EACH ROW
+BEGIN
+    IF (SELECT hall_id FROM Seat WHERE seat_id = NEW.seat_id)
+       <> (SELECT hall_id FROM Screening WHERE screening_id = NEW.screening_id) THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Ulesja nuk i perket salles se shfaqjes';
+    END IF;
+END //
+
+CREATE TRIGGER trg_ticket_seat_update
+BEFORE UPDATE ON Ticket
+FOR EACH ROW
+BEGIN
+    IF (SELECT hall_id FROM Seat WHERE seat_id = NEW.seat_id)
+       <> (SELECT hall_id FROM Screening WHERE screening_id = NEW.screening_id) THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Ulesja nuk i perket salles se shfaqjes';
+    END IF;
+END //
+
+DELIMITER ;
 
 -- ---------------------------------------------------------------------
 -- 2) FUTJA E TE DHENAVE (deri ne 10 rreshta per tabele)
@@ -174,6 +217,29 @@ INSERT INTO Hall (hall_id, name, capacity) VALUES
 (2, 'Salla 2',         90),
 (3, 'Salla VIP',       40),
 (4, 'Salla Premium',   60);
+
+-- Ulëset gjenerohen nga plani i secilës sallë (rreshtat A, B, C ... x numri i uleseve ne rresht).
+-- Rreshta x ulese = kapaciteti: Salla 1 = 10 x 12 = 120, Salla 2 = 9 x 10 = 90,
+-- Salla VIP = 5 x 8 = 40, Salla Premium = 6 x 10 = 60  (gjithsej 310 ulese).
+-- Jane me shume se 10 rreshta, sepse çdo ulese reale e salles duhet te ekzistoje
+-- qe te mund te rezervohet; ato nuk shkruhen nje nga nje, por krijohen me nje urdher.
+INSERT INTO Seat (hall_id, seat_row, seat_no)
+WITH RECURSIVE nums (n) AS (
+    SELECT 1
+    UNION ALL
+    SELECT n + 1 FROM nums WHERE n < 12
+),
+layout (hall_id, num_rows, seats_per_row) AS (
+    SELECT 1, 10, 12 UNION ALL
+    SELECT 2,  9, 10 UNION ALL
+    SELECT 3,  5,  8 UNION ALL
+    SELECT 4,  6, 10
+)
+SELECT l.hall_id, CHAR(64 + r.n), s.n
+FROM layout l
+JOIN nums r ON r.n <= l.num_rows
+JOIN nums s ON s.n <= l.seats_per_row
+ORDER BY l.hall_id, r.n, s.n;
 
 INSERT INTO Screening (screening_id, hall_id, movie_id, screening_date, start_time, ticket_price, event_type) VALUES
 (1,  1, 1,  '2026-11-25', '18:00:00',  8.00, NULL),
@@ -211,17 +277,18 @@ INSERT INTO Invoice (invoice_id, customer_id, invoice_date, discount_percent, to
 (5, 5, '2026-11-12 19:20:00',  0.00,  9.50),
 (6, 6, '2026-11-15 09:50:00',  0.00,  6.00);
 
-INSERT INTO Ticket (ticket_id, screening_id, customer_id, invoice_id, seat_number, price) VALUES
-(1,  1, 1, 1, 'A5',  8.00),
-(2,  1, 1, 1, 'A6',  8.00),
-(3,  2, 2, 2, 'B1',  9.00),
-(4,  2, 2, 2, 'B2',  9.00),
-(5,  2, 2, 2, 'B3',  9.00),
-(6,  2, 2, 2, 'B4',  9.00),
-(7,  4, 3, 3, 'C3',  9.00),
-(8,  5, 4, 4, 'D7', 10.00),
-(9,  7, 5, 5, 'E2',  9.50),
-(10, 3, 6, 6, 'F1',  6.00);
+-- seat_id gjendet sipas salles, rreshtit dhe numrit te ulese (p.sh. Salla 1, A5)
+INSERT INTO Ticket (ticket_id, screening_id, invoice_id, seat_id, price) VALUES
+(1,  1, 1, (SELECT seat_id FROM Seat WHERE hall_id = 1 AND seat_row = 'A' AND seat_no = 5),  8.00),
+(2,  1, 1, (SELECT seat_id FROM Seat WHERE hall_id = 1 AND seat_row = 'A' AND seat_no = 6),  8.00),
+(3,  2, 2, (SELECT seat_id FROM Seat WHERE hall_id = 1 AND seat_row = 'B' AND seat_no = 1),  9.00),
+(4,  2, 2, (SELECT seat_id FROM Seat WHERE hall_id = 1 AND seat_row = 'B' AND seat_no = 2),  9.00),
+(5,  2, 2, (SELECT seat_id FROM Seat WHERE hall_id = 1 AND seat_row = 'B' AND seat_no = 3),  9.00),
+(6,  2, 2, (SELECT seat_id FROM Seat WHERE hall_id = 1 AND seat_row = 'B' AND seat_no = 4),  9.00),
+(7,  4, 3, (SELECT seat_id FROM Seat WHERE hall_id = 2 AND seat_row = 'C' AND seat_no = 3),  9.00),
+(8,  5, 4, (SELECT seat_id FROM Seat WHERE hall_id = 3 AND seat_row = 'D' AND seat_no = 7), 10.00),
+(9,  7, 5, (SELECT seat_id FROM Seat WHERE hall_id = 4 AND seat_row = 'E' AND seat_no = 2),  9.50),
+(10, 3, 6, (SELECT seat_id FROM Seat WHERE hall_id = 2 AND seat_row = 'F' AND seat_no = 1),  6.00);
 
 INSERT INTO Staff (staff_id, name, position, salary) VALUES
 (1, 'Agron Dervishi',   'Menaxher',    1200.00),

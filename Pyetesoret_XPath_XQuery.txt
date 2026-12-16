@@ -39,8 +39,9 @@ sum(/cinema/tickets/ticket[@screening = /cinema/screenings/screening[@movie = /c
 sum(/cinema/feedbacks/feedback[@movie = 'm1']/rating) div count(/cinema/feedbacks/feedback[@movie = 'm1'])
    --> 4.5
 
--- Q6: numri i biletave te klientit "Arta Krasniqi"
-count(/cinema/tickets/ticket[@customer = /cinema/customers/customer[name = 'Arta Krasniqi']/@id])
+-- Q6: numri i biletave te klientit "Arta Krasniqi" (bileta -> fatura -> klienti)
+count(/cinema/tickets/ticket[@invoice = /cinema/invoices/invoice[
+        @customer = /cinema/customers/customer[name = 'Arta Krasniqi']/@id]/@id])
    --> 2
 
 -- Q7: te ardhurat nga biletat e filmave te zhanrit Sci-Fi per faturat e tetorit 2026
