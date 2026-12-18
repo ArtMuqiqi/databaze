@@ -90,7 +90,7 @@ CREATE TABLE Invoice (
     FOREIGN KEY (customer_id) REFERENCES Customer (customer_id)
 );
 
--- UNIQUE (screening_id, seat_id) ndalon rezervimin e dyfishte te te njejtes ulese (kerkesa #22)
+--  UNIQUE ndalon rezervimin e dyfishte te te njejtes ulese (kerkesa #22)
 
 CREATE TABLE Ticket (
     ticket_id     INT           NOT NULL AUTO_INCREMENT,
@@ -157,8 +157,8 @@ CREATE TABLE EquipmentIssue (
 );
 
 
--- ulesja e biletes duhet t'i perkase salles ku mbahet shfaqja.
-DELIMITER //
+-- ulesja e biletes duhet t'i perkase salles ku mbahet shfaqja
+DELIMITER $$
 
 CREATE TRIGGER trg_ticket_seat_insert
 BEFORE INSERT ON Ticket
@@ -168,7 +168,7 @@ BEGIN
        <> (SELECT hall_id FROM Screening WHERE screening_id = NEW.screening_id) THEN
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Ulesja nuk i perket salles se shfaqjes';
     END IF;
-END //
+END$$
 
 CREATE TRIGGER trg_ticket_seat_update
 BEFORE UPDATE ON Ticket
@@ -178,7 +178,7 @@ BEGIN
        <> (SELECT hall_id FROM Screening WHERE screening_id = NEW.screening_id) THEN
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Ulesja nuk i perket salles se shfaqjes';
     END IF;
-END //
+END$$
 
 DELIMITER ;
 
