@@ -1,7 +1,6 @@
--- =====================================================================
--- Procedurat.txt  |  Projekti 10: Cinema Ticket Booking System
+
 -- Pjesa 5: procedurat e ruajtura (Stored Procedures) dhe funksioni
--- =====================================================================
+
 
 USE cinema_db;
 
@@ -12,10 +11,9 @@ DROP FUNCTION  IF EXISTS fn_available_seats;
 
 DELIMITER //
 
--- ---------------------------------------------------------------------
 -- 1) Procedure qe shfaq te dhena nga NJE tabele (Movie)
 --    Filmat e nje zhanri te caktuar
--- ---------------------------------------------------------------------
+
 CREATE PROCEDURE sp_movies_by_genre (IN p_genre_id INT)
 BEGIN
     SELECT movie_id, title, release_date, duration_min
@@ -24,10 +22,10 @@ BEGIN
     ORDER BY release_date;
 END //
 
--- ---------------------------------------------------------------------
+
 -- 2) Procedure qe shfaq te dhena nga DY tabela (Screening + Movie)
 --    Shfaqjet e planifikuara per nje film
--- ---------------------------------------------------------------------
+
 CREATE PROCEDURE sp_screenings_of_movie (IN p_movie_id INT)
 BEGIN
     SELECT m.title,
@@ -42,12 +40,12 @@ BEGIN
     ORDER BY s.screening_date, s.start_time;
 END //
 
--- ---------------------------------------------------------------------
+
 -- 3) Funksion qe kthen numer te plote
 --    Numri i uleseve te lira per nje shfaqje: ulëset e salles se shfaqjes
 --    per te cilat nuk ekziston bilete per ate shfaqje
 --    (kerkesa #7: ndjekja e disponueshmerise se uleseve)
--- ---------------------------------------------------------------------
+
 CREATE FUNCTION fn_available_seats (p_screening_id INT)
 RETURNS INT
 READS SQL DATA
@@ -69,9 +67,9 @@ END //
 
 DELIMITER ;
 
--- ---------------------------------------------------------------------
+
 -- Thirrja per demonstrim
--- ---------------------------------------------------------------------
+
 CALL sp_movies_by_genre(1);          -- Sci-Fi: Inception, Interstellar, Dune: Part Two
 CALL sp_screenings_of_movie(2);      -- Interstellar: shfaqja 2, 25.11.2026, 21:00
 SELECT fn_available_seats(2);        -- 120 - 4 = 116
