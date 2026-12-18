@@ -10,8 +10,8 @@ public class CinemaJDBC {
     // Lidhja me bazen e te dhenave
     private static Connection connect() throws SQLException {
         String url = "jdbc:mysql://localhost:3306/cinema_db";
-        String user = "root"; // Ndrysho sipas konfigurimit tend
-        String password = "@Art1234"; // Ndrysho sipas konfigurimit tend
+        String user = "root";
+        String password = "@Art1234";
         return DriverManager.getConnection(url, user, password);
     }
 
