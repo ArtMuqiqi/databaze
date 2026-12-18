@@ -34,7 +34,7 @@ CREATE TABLE Hall (
     UNIQUE (name)
 );
 
--- ulëset e çdo salle (1-m: nje Hall ka shume Seat)
+-- ulese te çdo salle (1-m: nje Hall ka shume Seat)
 -- UNIQUE (hall_id, seat_row, seat_no): e njejta ulese nuk mund te jete dy here ne nje salle
 CREATE TABLE Seat (
     seat_id       INT          NOT NULL AUTO_INCREMENT,
