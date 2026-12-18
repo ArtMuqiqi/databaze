@@ -1,12 +1,7 @@
-=====================================================================
-Pyetesoret_XPath_XQuery.txt  |  Projekti 10: Cinema Ticket Booking System
-Pjesa 9: pyetesoret e pikes 3 mbi dokumentin cinema.xml (DTD: cinema.dtd)
-=====================================================================
 
-SHENIM: cinema.xml permban 2 rreshta per tabele (sipas udhezimeve), prandaj rezultatet
-jane te vogla. Per Q3 pragu eshte >= 2 (ne XML ka vetem 2 shfaqje, te dyja te Salles 1);
-ne SQL pragu ishte >= 3. Pjesa A eshte XPath 1.0, pjesa B eshte XQuery 1.0/3.0
-(BaseX, Saxon, oXygen, etj.).
+Pjesa 9: pyetesoret e pikes 3 mbi dokumentin cinema.xml (DTD: cinema.dtd)
+
+
 
 
 #####################################################################

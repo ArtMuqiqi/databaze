@@ -1,15 +1,13 @@
--- =====================================================================
--- Skripta.sql  |  Projekti 10: Cinema Ticket Booking System
+
 -- Pjesa 2 (krijimi i tabelave) dhe Pjesa 4
--- =====================================================================
 
 DROP DATABASE IF EXISTS cinema_db;
 CREATE DATABASE cinema_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE cinema_db;
 
--- ---------------------------------------------------------------------
+
 -- 1) KRIJIMI I TABELAVE DHE LIDHJEVE
--- ---------------------------------------------------------------------
+
 
 CREATE TABLE Genre (
     genre_id      INT          NOT NULL AUTO_INCREMENT,
@@ -49,7 +47,7 @@ CREATE TABLE Seat (
 );
 
 -- event_type: NULL = shfaqje e zakonshme; 'Premiere' / 'Exclusive' = ngjarje speciale
--- ticket_price: cmimi varet nga ora (matine, mbremje, nate vone)
+
 CREATE TABLE Screening (
     screening_id    INT           NOT NULL AUTO_INCREMENT,
     hall_id         INT           NOT NULL,
@@ -93,8 +91,7 @@ CREATE TABLE Invoice (
 );
 
 -- UNIQUE (screening_id, seat_id) ndalon rezervimin e dyfishte te te njejtes ulese (kerkesa #22)
--- Klienti i biletes merret permes fatures (Ticket.invoice_id -> Invoice.customer_id).
--- customer_id nuk ruhet ketu, sepse varet tranzitivisht nga invoice_id (shih Normalizimi.docx).
+
 CREATE TABLE Ticket (
     ticket_id     INT           NOT NULL AUTO_INCREMENT,
     screening_id  INT           NOT NULL,
@@ -159,11 +156,8 @@ CREATE TABLE EquipmentIssue (
     FOREIGN KEY (equipment_id) REFERENCES Equipment (equipment_id)
 );
 
--- ---------------------------------------------------------------------
--- Rregull integriteti qe nuk shprehet me FOREIGN KEY:
+
 -- ulesja e biletes duhet t'i perkase salles ku mbahet shfaqja.
--- (pa kete, mund te shitej ulesja e Salles VIP per nje shfaqje ne Sallen 1)
--- ---------------------------------------------------------------------
 DELIMITER //
 
 CREATE TRIGGER trg_ticket_seat_insert
@@ -188,9 +182,9 @@ END //
 
 DELIMITER ;
 
--- ---------------------------------------------------------------------
--- 2) FUTJA E TE DHENAVE (deri ne 10 rreshta per tabele)
--- ---------------------------------------------------------------------
+
+-- 2) FUTJA E TE DHENAVE 
+
 
 INSERT INTO Genre (genre_id, name) VALUES
 (1, 'Sci-Fi'),
@@ -218,11 +212,10 @@ INSERT INTO Hall (hall_id, name, capacity) VALUES
 (3, 'Salla VIP',       40),
 (4, 'Salla Premium',   60);
 
--- Ulëset gjenerohen nga plani i secilës sallë (rreshtat A, B, C ... x numri i uleseve ne rresht).
--- Rreshta x ulese = kapaciteti: Salla 1 = 10 x 12 = 120, Salla 2 = 9 x 10 = 90,
+
+-- Rreshta * ulese = kapaciteti: Salla 1 = 10 x 12 = 120, Salla 2 = 9 x 10 = 90,
 -- Salla VIP = 5 x 8 = 40, Salla Premium = 6 x 10 = 60  (gjithsej 310 ulese).
--- Jane me shume se 10 rreshta, sepse çdo ulese reale e salles duhet te ekzistoje
--- qe te mund te rezervohet; ato nuk shkruhen nje nga nje, por krijohen me nje urdher.
+
 INSERT INTO Seat (hall_id, seat_row, seat_no)
 WITH RECURSIVE nums (n) AS (
     SELECT 1
@@ -334,16 +327,15 @@ INSERT INTO EquipmentIssue (issue_id, equipment_id, reported_date, description, 
 (5, 7, '2026-11-15', 'Imazh i prerë në skajin e ekranit',          'Open'),
 (6, 3, '2026-08-30', 'Zëvendësim i llambës së projektorit',        'Resolved');
 
--- ---------------------------------------------------------------------
--- PJESA 4: ALTER / UPDATE / DELETE
--- ---------------------------------------------------------------------
 
--- (a) shtimi i nje fushe ne tabelen Movie
+-- PJESA 4: ALTER / UPDATE / DELETE
+
+-- a) shtimi i nje fushe ne tabelen Movie
 ALTER TABLE Movie ADD COLUMN language VARCHAR(30) NOT NULL DEFAULT 'Anglisht';
 
--- (b) perditesimi i te dhenave
-UPDATE Movie     SET language = 'Koreanisht' WHERE movie_id = 4;     -- Parasite
-UPDATE Screening SET ticket_price = 6.50     WHERE screening_id = 8; -- cmim i ri matine
+-- b) perditesimi i te dhenave
+UPDATE Movie     SET language = 'Koreanisht' WHERE movie_id = 4;    
+UPDATE Screening SET ticket_price = 6.50     WHERE screening_id = 8; 
 
--- (c) fshirja e nje rreshti
+-- c) fshirja e nje rreshti
 DELETE FROM EquipmentIssue WHERE issue_id = 6;
