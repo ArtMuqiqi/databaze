@@ -1,4 +1,4 @@
--------------------------------------------------------------------------
+-- ----------------------------------------------------------------------
 -- Rregullat_shtese.sql 
 -- Kerkesat e mbuluara ketu:
 --   #4  bileta me klientin dhe ulesen (v_booking_history)
@@ -11,7 +11,7 @@
 --   #21 perditesimi i profilit (sp_update_customer_profile)
 --   #24 kujtesat per mirembajtje (v_maintenance_reminders)
 --   #25 njoftimet me email per zhanret e preferuara
--------------------------------------------------------------------------
+-- ----------------------------------------------------------------------
 
 USE cinema_db;
 
@@ -26,10 +26,10 @@ DROP PROCEDURE IF EXISTS sp_book_ticket;
 DROP PROCEDURE IF EXISTS sp_cancel_ticket;
 DROP PROCEDURE IF EXISTS sp_update_customer_profile;
 
-------------------------------------------------------------------------
+-- ---------------------------------------------------------------------
 -- #4 dhe #17: Bileta me klientin, shfaqjen, ulesen dhe çmimin.
 -- klienti sheh historikun e rezervimeve
-------------------------------------------------------------------------
+-- ---------------------------------------------------------------------
 CREATE VIEW v_booking_history AS
 SELECT t.ticket_id,
        t.screening_id,
@@ -50,9 +50,9 @@ JOIN Movie m ON m.movie_id = s.movie_id
 JOIN Hall h ON h.hall_id = s.hall_id
 JOIN Seat se ON se.seat_id = t.seat_id;
 
-------------------------------------------------------------------------
+-- ---------------------------------------------------------------------
 -- #9 dhe #15: Te gjithe filmat me biletat e shitura dhe te ardhurat
-------------------------------------------------------------------------
+-- ---------------------------------------------------------------------
 CREATE VIEW v_revenue_by_movie AS
 SELECT m.movie_id,
        m.title,
@@ -65,10 +65,10 @@ LEFT JOIN Ticket t    ON t.screening_id = s.screening_id
 LEFT JOIN Invoice i   ON i.invoice_id   = t.invoice_id
 GROUP BY m.movie_id, m.title;
 
-------------------------------------------------------------------------
+-- ---------------------------------------------------------------------
 -- #24: Kujtesa per mirembajtjen e pajisjeve: pajisjet me afat te kaluar 
---dhe ato qe skadojne brenda 30 diteve
-------------------------------------------------------------------------
+-- dhe ato qe skadojne brenda 30 diteve
+-- ---------------------------------------------------------------------
 CREATE VIEW v_maintenance_reminders AS
 SELECT e.equipment_id,
        h.name                                   AS hall,
@@ -83,10 +83,10 @@ WHERE e.next_maintenance <= DATE_ADD(CURDATE(), INTERVAL 30 DAY);
 
 SELECT * FROM v_maintenance_reminders ORDER BY next_maintenance;
 
-------------------------------------------------------------------------
+-- ---------------------------------------------------------------------
 -- #25: Marresit e email-it per shfaqjet e ardhshme te zhanreve te preferuara
 -- Te dhenat e demonstrimit jane shfaqje nga 25-29.11.2026, prandaj data referuese fiksohet.
-------------------------------------------------------------------------
+-- ---------------------------------------------------------------------
 SET @data_referuese = '2026-11-26';
 
 SELECT c.name, c.email, m.title, s.screening_date, s.start_time
@@ -99,9 +99,9 @@ ORDER BY c.name, s.screening_date, s.start_time;
 
 DELIMITER //
 
-------------------------------------------------------------------------
+-- ---------------------------------------------------------------------
 -- #11: Zbritja per grupe: 10% kur blihen te pakten 4 bileta me nje fature
-------------------------------------------------------------------------
+-- ---------------------------------------------------------------------
 CREATE FUNCTION fn_group_discount (p_num_tickets INT)
 RETURNS DECIMAL(5,2)
 DETERMINISTIC
@@ -109,11 +109,11 @@ BEGIN
     RETURN IF(p_num_tickets >= 4, 10.00, 0.00);
 END //
 
-------------------------------------------------------------------------
+-- ---------------------------------------------------------------------
 -- #10: Rillogaritja e fatures nga biletat e saj:
 -- zbritja varet nga numri i biletave, totali = shuma e biletave minus zbritja.
 -- Perdoret nga sp_book_ticket dhe sp_cancel_ticket.
-------------------------------------------------------------------------
+-- ---------------------------------------------------------------------
 CREATE PROCEDURE sp_recalc_invoice (IN p_invoice_id INT)
 BEGIN
     DECLARE v_count INT;
@@ -130,9 +130,9 @@ BEGIN
      WHERE invoice_id = p_invoice_id;
 END //
 
-------------------------------------------------------------------------
+-- ---------------------------------------------------------------------
 -- #7: Uleset e lira te nje shfaqjeje (uleset e salles pa bilete per ate shfaqje)
-------------------------------------------------------------------------
+-- ---------------------------------------------------------------------
 CREATE PROCEDURE sp_free_seats (IN p_screening_id INT)
 BEGIN
     SELECT se.seat_id, se.seat_row, se.seat_no
@@ -146,7 +146,7 @@ BEGIN
      ORDER BY se.seat_row, se.seat_no;
 END //
 
-------------------------------------------------------------------------
+-- ---------------------------------------------------------------------
 -- #10, #11, #19, #22: Blerja e nje bilete
 --   p_invoice_id = NULL  -> krijohet fature e re dhe kthehet numri i saj
 --   p_invoice_id = numer -> bileta shtohet ne te njejten fature (blerje ne grup)
@@ -217,11 +217,11 @@ BEGIN
     SELECT * FROM v_booking_history WHERE ticket_id = v_ticket;
 END //
 
-------------------------------------------------------------------------
+-- ---------------------------------------------------------------------
 -- #8: Anulimi i biletes lejohet vetem deri 2 ore para fillimit te shfaqjes
 -- Fshin biletën dhe rillogarit faturën - zbritja per grupe rivlerësohet sipas
 -- numrit te biletave qe mbeten dhe totali = shuma e biletave minus zbritja.
-------------------------------------------------------------------------
+-- ---------------------------------------------------------------------
 CREATE PROCEDURE sp_cancel_ticket (IN p_ticket_id INT)
 BEGIN
     DECLARE v_start   DATETIME;
@@ -253,10 +253,10 @@ BEGIN
     END IF;
 END //
 
-------------------------------------------------------------------------
+-- ---------------------------------------------------------------------
 -- #21: Klienti perditeson profilin (telefonin ose email)
 -- NULL = fusha nuk ndryshon
-------------------------------------------------------------------------
+-- ---------------------------------------------------------------------
 CREATE PROCEDURE sp_update_customer_profile (IN p_customer_id INT,
                                              IN p_phone VARCHAR(20),
                                              IN p_email VARCHAR(100))
@@ -273,9 +273,9 @@ END //
 
 DELIMITER ;
 
-------------------------------------------------------------------------
+-- ---------------------------------------------------------------------
 -- Thirrjet per demonstrim
-------------------------------------------------------------------------
+-- ---------------------------------------------------------------------
 -- SELECT * FROM v_booking_history WHERE customer_id = 1;
 -- SELECT * FROM v_revenue_by_movie ORDER BY tickets_sold DESC, net_revenue DESC;
 -- CALL sp_free_seats(5);                    -- Salla VIP: 39 ulese te lira (D7 e zene)
