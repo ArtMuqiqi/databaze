@@ -7,9 +7,13 @@ import java.sql.Statement;
 
 public class CinemaJDBC {
 
-    private static final String URL = "jdbc:mysql://localhost:3306/cinema_db";
-    private static final String USER = "root";
-    private static final String PASSWORD = "@Art1234";
+    // Lidhja me bazen e te dhenave
+    private static Connection connect() throws SQLException {
+        String url = "jdbc:mysql://localhost:3306/cinema_db";
+        String user = "root";
+        String password = "@Art1234";
+        return DriverManager.getConnection(url, user, password);
+    }
 
     private static final String[] TITLES = {
             "Q1: Filmat me kohezgjatje mbi 150 minuta",
@@ -77,40 +81,48 @@ public class CinemaJDBC {
     };
 
     public static void main(String[] args) {
-        try (Connection con = DriverManager.getConnection(URL, USER, PASSWORD)) {
+        try (Connection conn = connect()) {
             System.out.println("Lidhja me cinema_db u realizua me sukses.\n");
+
+            // Pyetesoret e pjeses 3
             for (int i = 0; i < QUERIES.length; i++) {
                 System.out.println("=== " + TITLES[i] + " ===");
-                runQuery(con, QUERIES[i]);
+                runQuery(conn, QUERIES[i]);
                 System.out.println();
             }
         } catch (SQLException e) {
-            System.err.println("Gabim gjate lidhjes ose ekzekutimit: " + e.getMessage());
+            System.out.println("SQLException: " + e.getMessage());
         }
     }
 
-    private static void runQuery(Connection con, String sql) throws SQLException {
-        try (Statement st = con.createStatement(); ResultSet rs = st.executeQuery(sql)) {
-            ResultSetMetaData md = rs.getMetaData();
-            int n = md.getColumnCount();
-
-            StringBuilder header = new StringBuilder();
-            for (int c = 1; c <= n; c++) {
-                header.append(String.format("%-22s", md.getColumnLabel(c)));
-            }
-            System.out.println(header);
-            System.out.println("-".repeat(22 * n));
-
-            int rows = 0;
-            while (rs.next()) {
-                StringBuilder line = new StringBuilder();
-                for (int c = 1; c <= n; c++) {
-                    line.append(String.format("%-22s", rs.getString(c)));
-                }
-                System.out.println(line);
-                rows++;
-            }
-            System.out.println("(" + rows + " rreshta)");
+    // Ekzekutimi i nje pyetesori
+    private static void runQuery(Connection conn, String sql) throws SQLException {
+        try (Statement stmt = conn.createStatement(); ResultSet rs = stmt.executeQuery(sql)) {
+            printResult(rs);
         }
+    }
+
+    // Shfaqja e rezultatit ne forme tabelare
+    private static void printResult(ResultSet rs) throws SQLException {
+        ResultSetMetaData md = rs.getMetaData();
+        int n = md.getColumnCount();
+
+        StringBuilder header = new StringBuilder();
+        for (int c = 1; c <= n; c++) {
+            header.append(String.format("%-22s", md.getColumnLabel(c)));
+        }
+        System.out.println(header);
+        System.out.println("-".repeat(22 * n));
+
+        int rows = 0;
+        while (rs.next()) {
+            StringBuilder line = new StringBuilder();
+            for (int c = 1; c <= n; c++) {
+                line.append(String.format("%-22s", rs.getString(c)));
+            }
+            System.out.println(line);
+            rows++;
+        }
+        System.out.println("(" + rows + " rreshta)");
     }
 }
